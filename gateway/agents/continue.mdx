@@ -1,0 +1,51 @@
+---
+title: "Continue"
+description: "Connect Continue to open models through Voight in config.yaml, shared by its VS Code and JetBrains extensions and the cn CLI."
+---
+
+Continue reads models from `config.yaml`, shared by its VS Code and JetBrains extensions and the `cn` CLI. Add Voight as an OpenAI provider there. Continue lives inside your editor, so the voight CLI cannot open it.
+
+**Tested:** the Continue CLI with Qwen 3.8 27B. Fixing code until its tests passed, and creating and running a new file, all worked.
+
+You need a key from [API keys](https://dashboard.voight.xyz/gateway/keys).
+
+## Add the model
+
+In `~/.continue/config.yaml`:
+
+```yaml
+name: My config
+version: 0.0.1
+schema: v1
+models:
+  - name: Qwen 3.8 27B
+    provider: openai
+    model: qwen/qwen3.8-27b
+    apiBase: https://gateway.voight.xyz/v1
+    apiKey: vk_...
+    roles: [chat, edit, apply]
+    capabilities: [tool_use]
+    defaultCompletionOptions:
+      contextLength: 131072
+      maxTokens: 16384
+```
+
+- `capabilities: [tool_use]` tells Continue the model can call tools, which agent mode needs.
+- Take `contextLength` and `maxTokens` from the [model list](https://gateway.voight.xyz/v1/models).
+- The file lives in your home folder, outside any project, so the key stays out of version control.
+
+## Run it
+
+In the editor, pick the model in Continue's model list. In a terminal:
+
+```bash
+cn
+```
+
+Or one task without the interface:
+
+```bash
+cn -p --auto "add a test for the parser"
+```
+
+`--auto` allows every tool, so the run can edit files and run commands without asking.

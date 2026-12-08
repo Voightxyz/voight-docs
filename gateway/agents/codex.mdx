@@ -1,0 +1,55 @@
+---
+title: "Codex"
+description: "Run Codex CLI on open models through Voight: one command with the voight CLI, or a provider in config.toml."
+---
+
+Codex CLI speaks only the OpenAI Responses API. Voight translates it for every model, so Codex runs on any model in the catalog.
+
+**Tested:** Codex CLI with Qwen 3.8 27B. Creating, running and editing files, and fixing code until its tests passed, all worked. Token counts matched the ones Codex reports.
+
+## The quick way
+
+```bash
+voight run codex
+```
+
+voight passes Codex a `voight` provider for that session only, through `-c` overrides, with the key in an environment variable. `~/.codex/config.toml` does not change. Anything after `codex` goes to Codex, for example `voight run codex exec "fix the failing test"`. See [voight CLI](/gateway/cli).
+
+## Manual setup
+
+In `~/.codex/config.toml`:
+
+```toml
+model = "qwen/qwen3.8-27b"
+model_provider = "voight"
+model_context_window = 131072
+
+[model_providers.voight]
+name = "Voight"
+base_url = "https://gateway.voight.xyz/v1"
+wire_api = "responses"
+env_key = "VOIGHT_API_KEY"
+```
+
+Then, with a key from [API keys](https://dashboard.voight.xyz/gateway/keys):
+
+```bash
+export VOIGHT_API_KEY=vk_...
+codex
+```
+
+Codex has no metadata for models outside its own list, so set `model_context_window` to the model's real window (in the [model list](https://gateway.voight.xyz/v1/models)). Codex then compacts the conversation in time.
+
+## Non-interactive runs
+
+`codex exec` works the same way. In scripts, close its input so it does not wait for more:
+
+```bash
+codex exec "add a test for the parser" < /dev/null
+```
+
+## What does not carry over
+
+- **Reasoning.** Encrypted reasoning items are dropped; the model's own reasoning is counted in the usage but not shown.
+- **Hosted tools.** Web search and other tools OpenAI runs on its servers are dropped, so the model does not get them.
+- **`previous_response_id`.** Voight stores nothing, so it is refused. Codex sends the whole conversation on every call, so it is not affected.

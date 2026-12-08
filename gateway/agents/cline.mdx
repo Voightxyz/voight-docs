@@ -1,0 +1,37 @@
+---
+title: "Cline"
+description: "Connect Cline to open models through Voight with its OpenAI Compatible provider, in VS Code, JetBrains or the Cline CLI."
+---
+
+Cline's **OpenAI Compatible** provider works with Voight, in VS Code, JetBrains and the Cline CLI. Cline lives inside your editor, so the voight CLI cannot open it: connect it once in its settings.
+
+**Tested:** the Cline CLI with Qwen 3.8 27B. Fixing code until its tests passed, and creating and running a new file, all worked. The CLI shares its agent core and provider settings with the editor extensions.
+
+You need a key from [API keys](https://dashboard.voight.xyz/gateway/keys).
+
+## In VS Code or JetBrains
+
+Open Cline's settings and set:
+
+| Field | Value |
+|---|---|
+| API Provider | OpenAI Compatible |
+| Base URL | `https://gateway.voight.xyz/v1` |
+| API Key | your Voight key (`vk_...`) |
+| Model ID | `qwen/qwen3.8-27b`, or any id from the [model list](https://gateway.voight.xyz/v1/models) |
+
+Under the model settings, set the context window to the model's real size, from the model list.
+
+## In the Cline CLI
+
+```bash
+cline auth --provider openai --apikey "$VOIGHT_API_KEY" --modelid qwen/qwen3.8-27b --baseurl https://gateway.voight.xyz/v1
+```
+
+`openai` is the OpenAI Compatible provider. Then run `cline` for the interface, or one task:
+
+```bash
+cline "add a test for the parser"
+```
+
+One-shot runs skip approval prompts by default; pass `--auto-approve false` to keep them.

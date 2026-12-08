@@ -22,6 +22,34 @@
               "gateway/cli",
               "gateway/from-your-code"
             ]
+          },
+          {
+            "group": "Coding agents",
+            "pages": [
+              "gateway/agents/overview",
+              {
+                "group": "In the terminal",
+                "pages": [
+                  "gateway/agents/aider",
+                  "gateway/agents/claude-code",
+                  "gateway/agents/codex",
+                  "gateway/agents/crush",
+                  "gateway/agents/goose",
+                  "gateway/agents/oh-my-pi",
+                  "gateway/agents/opencode",
+                  "gateway/agents/pi"
+                ]
+              },
+              {
+                "group": "In your editor",
+                "pages": [
+                  "gateway/agents/cline",
+                  "gateway/agents/continue",
+                  "gateway/agents/kilo-code",
+                  "gateway/agents/roo-code"
+                ]
+              }
+            ]
           }
         ]
       },

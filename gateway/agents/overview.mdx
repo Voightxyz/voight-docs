@@ -1,0 +1,48 @@
+---
+title: "Coding agents"
+description: "Twelve coding agents, tested with Voight. Eight open with one command; four are editor extensions you connect in their settings."
+---
+
+Every agent here was tested end to end with Voight: reading, writing and editing files, running commands, and fixing code until its tests passed.
+
+## In the terminal: one command
+
+The [voight CLI](/gateway/cli) opens these with Voight set for that session only, and never edits their own settings:
+
+<CardGroup cols={2}>
+  <Card title="Aider" href="/gateway/agents/aider">`voight run aider`</Card>
+  <Card title="Claude Code" href="/gateway/agents/claude-code">`voight run claude`</Card>
+  <Card title="Codex" href="/gateway/agents/codex">`voight run codex`</Card>
+  <Card title="Crush" href="/gateway/agents/crush">`voight run crush`</Card>
+  <Card title="Goose" href="/gateway/agents/goose">`voight run goose`</Card>
+  <Card title="Oh My Pi" href="/gateway/agents/oh-my-pi">`voight run omp`</Card>
+  <Card title="OpenCode" href="/gateway/agents/opencode">`voight run opencode`</Card>
+  <Card title="Pi" href="/gateway/agents/pi">`voight run pi`</Card>
+</CardGroup>
+
+Each page also shows the manual setup, for when you want the setting to stay or run the agent without voight.
+
+## In your editor
+
+These live inside VS Code (and some in JetBrains), so voight cannot open them. Connect them once in their settings, with a key from [API keys](https://dashboard.voight.xyz/gateway/keys):
+
+<CardGroup cols={2}>
+  <Card title="Cline" href="/gateway/agents/cline">OpenAI Compatible provider</Card>
+  <Card title="Continue" href="/gateway/agents/continue">`config.yaml`</Card>
+  <Card title="Kilo Code" href="/gateway/agents/kilo-code">Custom provider</Card>
+  <Card title="Roo Code" href="/gateway/agents/roo-code">OpenAI Compatible provider</Card>
+</CardGroup>
+
+## Choosing a model
+
+Coding agents send long system prompts and many tools on every call. Pick a model that handles tool calls reliably and has a large context window, and give the agent that window so it compacts the conversation in time. Every model's window and price are in the [model list](https://gateway.voight.xyz/v1/models) and in the panel.
+
+## If something fails
+
+| What you see | Why |
+|---|---|
+| `401` invalid API key | The key is missing, wrong or revoked. Create one in [API keys](https://dashboard.voight.xyz/gateway/keys) |
+| `402` add credits | Models open after your first top-up in [Billing](https://dashboard.voight.xyz/gateway/billing) |
+| `402` monthly limit | The call could take the key over its monthly limit: raise it in API keys |
+| Model not found | The model id must match one in the model list exactly |
+| The model writes tool calls as text | That model does not handle tool calls well: try a larger one |
