@@ -1,0 +1,66 @@
+---
+title: "Voight Gateway"
+description: "Open models from verified providers, through one API key and one balance. Works with the OpenAI and Anthropic APIs."
+---
+
+Voight is the verified marketplace for AI models. The Gateway is how you use it: one API key and one balance for every model in the catalog, served by verified providers, through the APIs your tools already speak.
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="bolt" href="/gateway/quickstart">
+    A key and your first call, in a few minutes.
+  </Card>
+  <Card title="voight CLI" icon="terminal" href="/gateway/cli">
+    Open the coding agent you already use, connected to Voight, with one command.
+  </Card>
+  <Card title="From your code" icon="code" href="/gateway/from-your-code">
+    Point the OpenAI or Anthropic SDK at Voight. Two lines change.
+  </Card>
+  <Card title="Panel" icon="gauge" href="https://dashboard.voight.xyz/gateway">
+    Keys, balance, activity and logs.
+  </Card>
+</CardGroup>
+
+## What you get
+
+- **One key, many models.** Every model in the catalog, with its price per million tokens and its context window shown upfront.
+- **The APIs your tools speak.** OpenAI Chat Completions, the OpenAI Responses API and Anthropic Messages, with streaming and tool calls. Each format is translated for every model.
+- **Tool calls that work.** Broken tool-call arguments from open models are fixed before they reach your agent.
+- **Verified providers only.** A provider goes live only after Voight checks who runs it, where its models come from and its right to serve them, and each model keeps being checked on a schedule.
+- **One balance, your limits.** A monthly limit per key, and every call in your activity and logs with its exact cost.
+- **No prompts stored.** Voight keeps the numbers of each call (model, tokens, cost, timing), never the content of prompts or answers.
+
+## How a call works
+
+<Steps>
+  <Step title="Your tool sends the request">
+    To `https://gateway.voight.xyz`, with your Voight key, in the OpenAI or Anthropic format.
+  </Step>
+  <Step title="Voight checks it">
+    The key, its monthly limit and your balance. The most the call could cost is held from your balance before anything is sent.
+  </Step>
+  <Step title="A verified provider answers">
+    The request goes to a provider of that model, translated if needed, and the answer streams back to your tool.
+  </Step>
+  <Step title="You pay for what was used">
+    The hold is released, you pay for the tokens the call used, and the call appears in your activity and logs.
+  </Step>
+</Steps>
+
+## Addresses
+
+| | |
+|---|---|
+| OpenAI-compatible base URL | `https://gateway.voight.xyz/v1` |
+| Anthropic-compatible base URL | `https://gateway.voight.xyz` |
+| Model list (public) | `https://gateway.voight.xyz/v1/models` |
+| Panel | [dashboard.voight.xyz/gateway](https://dashboard.voight.xyz/gateway) |
+
+Tools built for OpenRouter can also use the `/api/v1` path: every `/v1` route answers there too.
+
+## Open source
+
+The engine behind the Gateway is open source under Apache 2.0: [github.com/Voightxyz/gateway](https://github.com/Voightxyz/gateway), and on npm as `@voightxyz/gateway`. You can run your own and point the voight CLI at it.
+
+<Note>
+Looking to trace and debug your own agents or LLM app? That is Voight Observability: start at its [introduction](/introduction).
+</Note>
