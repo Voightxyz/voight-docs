@@ -1,0 +1,40 @@
+---
+title: "What verified means"
+description: "A provider goes live on Voight only after it is checked, and keeps being checked after."
+---
+
+Anyone can list a model. On Voight, a provider only goes live after these checks, and keeps being checked after:
+
+<CardGroup cols={2}>
+  <Card title="Who runs it" icon="building">
+    Every provider is a known company or operator, not an anonymous node.
+  </Card>
+  <Card title="Where its models come from" icon="code-branch">
+    Each model is traced to its source: the lab's own API, a licensed host or open weights.
+  </Card>
+  <Card title="Its right to serve them" icon="scale-balanced">
+    Providers show they can serve what they list. No gray resale of closed models.
+  </Card>
+  <Card title="How it is running, every few minutes" icon="heart-pulse">
+    Each model is checked on a schedule and its status is public, so a failing provider is visible.
+  </Card>
+</CardGroup>
+
+## The labels on a model
+
+Every model card in the panel, and every entry in `GET /v1/models` (`trust`), carries two labels:
+
+- **Verified:** the model's provider passed the checks above.
+- **TEE level:** whether the model runs inside a trusted execution environment (TEE): `full`, `partial` or `none`.
+
+## Public status
+
+The state of every model is public: right now, its uptime, and one state per day for the last 90 days. See [Status](/gateway/models/catalog#status).
+
+## What is never stored
+
+Voight keeps the numbers of each call (model, tokens, cost, timing) for your activity and logs. It never stores the content of prompts or answers.
+
+<Note>
+Run models and want to sell them on Voight? See [Providers](/gateway/providers).
+</Note>

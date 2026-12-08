@@ -1,0 +1,32 @@
+---
+title: "Pricing"
+description: "Pay per token from one prepaid balance. What a call costs, the hold before it runs, and how to keep it small."
+---
+
+Every model has a price per million input tokens and per million output tokens, shown in the [catalog](/gateway/models/catalog) before you call it. There is no subscription and no minimum: calls are paid from your prepaid Voight balance.
+
+## What a call costs
+
+```text
+cost = input tokens × input price + output tokens × output price
+```
+
+The token counts are the ones the provider reports for that call. If a provider sends no count, Voight bills an upper bound that can only overcharge, never undercharge, and records the call as estimated.
+
+## The hold
+
+Before a call is sent, Voight holds the most it could cost from your balance: the request's input (bounded by its size, up to the model's window) plus `max_tokens` of output. When the answer ends, the hold is released and you pay for what was used.
+
+So a call needs enough free balance for its worst case, not just its real cost. To keep holds small:
+
+- **Set `max_tokens`** to what you need. Without it, Voight uses the model's maximum output, and the hold is as large as it can be.
+- **Trim the context** you send. Coding agents send the whole conversation every time.
+
+## Limits you control
+
+- **A monthly limit per key**, in USD, set when you create the key or later. A call that could take the key over it is refused before it runs. See [API keys](/gateway/account/keys).
+- **One balance** for all of Voight: models, Voight Agents and Observability draw from it. See [Balance and billing](/gateway/account/billing).
+
+## Launch prices
+
+Some models launch at a reduced price. The catalog then shows the launch price and the regular one next to it, and the API adds `launch_offer.regular_pricing` to the model.

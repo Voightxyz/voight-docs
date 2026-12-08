@@ -1,0 +1,58 @@
+---
+title: "Run your own Gateway"
+description: "The engine behind the Voight Gateway is open source. Run it in front of any OpenAI-compatible API, local or hosted."
+---
+
+The engine behind the hosted Gateway is open source under Apache 2.0: [github.com/Voightxyz/gateway](https://github.com/Voightxyz/gateway), on npm as `@voightxyz/gateway`. Run it in front of any OpenAI-compatible API (a hosted provider, or your own vLLM, llama.cpp, Ollama or LM Studio) and every coding agent on this site can use it.
+
+<Note>
+The open engine has no balance, keys or verified providers: it forwards to the upstreams you give it, with your own keys. The hosted Gateway at `gateway.voight.xyz` adds the catalog, billing, key limits and activity.
+</Note>
+
+## Start it
+
+<CodeGroup>
+
+```bash npx
+npx @voightxyz/gateway \
+  --upstream https://api.your-provider.com/v1 \
+  --api-key-env PROVIDER_API_KEY \
+  --model your-model-id
+```
+
+```bash Container
+docker run --rm -p 4000:4000 -e PROVIDER_API_KEY \
+  ghcr.io/voightxyz/gateway \
+  --upstream https://api.your-provider.com/v1 \
+  --api-key-env PROVIDER_API_KEY \
+  --model your-model-id
+```
+
+```bash Local model
+npx @voightxyz/gateway --upstream http://127.0.0.1:11434/v1 --model qwen3:32b
+```
+
+</CodeGroup>
+
+It listens on `http://127.0.0.1:4000` and serves the same formats as the hosted Gateway: Chat Completions, Anthropic Messages and the Responses API, with tool-call repair. Single-file binaries for Linux, macOS and Windows are on every [release](https://github.com/Voightxyz/gateway/releases), with `SHA256SUMS`, an SBOM and build provenance.
+
+## Main options
+
+| Option | Default | |
+|---|---|---|
+| `--upstream <url>` | | Base URL of an OpenAI-compatible API. Repeat it for fallback |
+| `--api-key-env <NAME>` | | Environment variable with the key for the upstream before it |
+| `--model <id>` | the client's model | Model id sent to the upstream before it |
+| `--port <n>` | `4000` | |
+| `--host <addr>` | `127.0.0.1` | |
+| `--auth-token-env <NAME>` | | Require clients to send this token (`x-api-key` or `Authorization: Bearer`) |
+
+Bound to `127.0.0.1` by default. If you bind it elsewhere, set `--auth-token-env`; otherwise anyone who reaches it spends your keys. The full list is in the [README](https://github.com/Voightxyz/gateway#options).
+
+## Use it from the voight CLI
+
+```bash
+VOIGHT_API_KEY=your-token voight run --url http://127.0.0.1:4000
+```
+
+Or set `VOIGHT_GATEWAY_URL` instead of `--url`. `VOIGHT_API_KEY` is the token from `--auth-token-env` (any text if your Gateway has none), so voight does not ask you to sign in to Voight. The [coding agent pages](/gateway/agents/overview) work the same way with your own Gateway: use its address instead of `https://gateway.voight.xyz`.

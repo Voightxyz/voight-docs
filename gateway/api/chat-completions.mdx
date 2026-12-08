@@ -1,0 +1,65 @@
+---
+title: "Chat completions"
+description: "POST /v1/chat/completions: the OpenAI Chat Completions format, with OpenRouter's provider preferences."
+---
+
+```http
+POST https://gateway.voight.xyz/v1/chat/completions
+Authorization: Bearer vk_...
+Content-Type: application/json
+```
+
+The OpenAI Chat Completions format. Code written for OpenAI or OpenRouter works by changing only the base URL and the key.
+
+## Request
+
+```json
+{
+  "model": "qwen/qwen3.8-27b",
+  "messages": [
+    { "role": "system", "content": "You are a careful reviewer." },
+    { "role": "user", "content": "Review this function for bugs." }
+  ],
+  "max_tokens": 2048,
+  "temperature": 0.2,
+  "stream": true,
+  "stream_options": { "include_usage": true }
+}
+```
+
+| Field | |
+|---|---|
+| `model` | Required. An id from [the catalog](/gateway/models/catalog) |
+| `messages` | Required. A non-empty array of messages |
+| `max_tokens` or `max_completion_tokens` | The answer's maximum length. Clamped to the model's maximum, and the model's maximum when absent. A lower value means a smaller [hold](/gateway/models/pricing#the-hold) |
+| `stream` | `true` for server-sent events |
+| `stream_options.include_usage` | Token usage in the last chunk of a stream |
+| `tools`, `tool_choice` | Tool calling, as in OpenAI. Broken tool-call arguments from open models are repaired against your tool schemas before they reach you |
+| `temperature`, `top_p`, `stop` | Passed to the model |
+| `n` | Must be 1 |
+
+Each model lists the parameters it accepts in `supported_parameters`.
+
+## Provider preferences
+
+The OpenRouter `provider` object is accepted:
+
+| Field | What Voight does |
+|---|---|
+| `order`, `only`, `ignore` | Matched against the provider name callers see, which is `voight` |
+| `max_price` | USD per million tokens, `{ "prompt": ..., "completion": ... }`. A model above it is refused |
+| `zdr`, `data_collection: "deny"` | Refused with an explanation: Voight does not promise zero data retention or no data collection for a model yet |
+
+## Response
+
+The OpenAI shape. The `id` starts with `gen-`: use it with [`GET /v1/generation`](/gateway/api/account) to read the call's tokens and cost.
+
+```json
+{
+  "id": "gen-6f1c…",
+  "object": "chat.completion",
+  "model": "qwen/qwen3.8-27b",
+  "choices": [{ "index": 0, "message": { "role": "assistant", "content": "…" }, "finish_reason": "stop" }],
+  "usage": { "prompt_tokens": 412, "completion_tokens": 128, "total_tokens": 540 }
+}
+```

@@ -1,0 +1,29 @@
+---
+title: "Errors"
+description: "Every error the Gateway returns: status, code, why it happens and what to do."
+---
+
+Errors come in the shape of the format you called. In the OpenAI formats:
+
+```json
+{ "error": { "message": "…", "type": "insufficient_quota", "code": "deposit_required", "param": null } }
+```
+
+In Anthropic Messages, the same information in Anthropic's error shape.
+
+| Status | Code | Why | What to do |
+|---|---|---|---|
+| `400` | `invalid_request` | The body is not valid: not JSON, no `messages`, `n` above 1, a bad `max_tokens`, or a `provider` preference that cannot be met | Fix the field named in `param` |
+| `401` | `invalid_api_key` | The key is missing, wrong, revoked or expired | Send `Authorization: Bearer vk_...` with a live key |
+| `403` | `missing_scope` | The key is not a Gateway key | Create a key in [API keys](/gateway/account/keys) |
+| `402` | `deposit_required` | No top-up yet: models open after the first one | [Add credits](/gateway/account/billing) once, any amount |
+| `402` | `insufficient_balance` | The call's worst case is more than your free balance | Add credits, or lower `max_tokens` |
+| `402` | `key_limit_reached` | The call could take the key over its monthly limit | Raise the limit, lower `max_tokens` or use another key |
+| `404` | `model_not_found` | No model with that id | Use an id from [`GET /v1/models`](/gateway/api/models-and-status) |
+| `413` | `invalid_request` | The request is too large for the model | Send less context |
+| `429` | `rate_limited` | More than 8 calls at once on your account | Wait for a call to finish |
+| `429` | `upstream_unavailable` | The model is busy right now | Retry in a few seconds |
+| `502` | `upstream_error` | The model could not answer this request | Retry |
+| `503` | `upstream_unavailable` | The model is not being served right now | Retry shortly, or check [its status](/gateway/models/catalog#status) |
+
+A call refused by the checks that run before it is sent (the key, your balance and limits, the model id, calls at once) costs nothing.

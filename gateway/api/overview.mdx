@@ -1,0 +1,55 @@
+---
+title: "API overview"
+description: "Base URLs, authentication, endpoints and request limits of the Voight Gateway."
+---
+
+The Gateway speaks three request formats (OpenAI Chat Completions, the OpenAI Responses API and Anthropic Messages) and answers in the format you call it with, for every model.
+
+## Base URLs
+
+| | |
+|---|---|
+| OpenAI format | `https://gateway.voight.xyz/v1` |
+| Anthropic format | `https://gateway.voight.xyz` (the Anthropic SDKs add `/v1/messages`) |
+| OpenRouter clients | `https://gateway.voight.xyz/api/v1`: every `/v1` route also answers there |
+
+## Authentication
+
+Send your Voight key as a bearer token:
+
+```http
+Authorization: Bearer vk_...
+```
+
+`POST /v1/messages` also accepts it as `x-api-key`, as the Anthropic SDKs send it. Create keys in [API keys](/gateway/account/keys).
+
+## Endpoints
+
+| Route | | |
+|---|---|---|
+| `POST /v1/chat/completions` | OpenAI Chat Completions, with OpenRouter's extras | [Chat completions](/gateway/api/chat-completions) |
+| `POST /v1/messages` | Anthropic Messages, translated | [Messages and Responses](/gateway/api/messages-and-responses) |
+| `POST /v1/responses` | OpenAI Responses API, translated | [Messages and Responses](/gateway/api/messages-and-responses) |
+| `GET /v1/models` | The catalog (public) | [Models and status](/gateway/api/models-and-status) |
+| `GET /v1/status` | Every model's status (public) | [Models and status](/gateway/api/models-and-status) |
+| `GET /v1/key` | This key's usage and limit | [Account](/gateway/api/account) |
+| `GET /v1/credits` | Your balance | [Account](/gateway/api/account) |
+| `GET /v1/generation?id=` | One call's tokens, timing and cost | [Account](/gateway/api/account) |
+
+## Every call
+
+- **Streaming:** set `stream: true`. In Chat Completions, add `stream_options: { include_usage: true }` to get the token usage in the last chunk.
+- **Call id:** every answer's `id` starts with `gen-`. Use it with `GET /v1/generation`.
+- **Billing:** before a call runs, its worst case is held from your balance; you pay for what was used. See [Pricing](/gateway/models/pricing).
+- **Nothing is stored:** the numbers of each call are kept, never the content.
+
+## Limits
+
+| | |
+|---|---|
+| Calls at once | 8 per account. One more is refused with `429 rate_limited` until another finishes |
+| `max_tokens` | Clamped to the model's maximum output; the model's maximum when you send none |
+| `n` | Must be 1: one completion per request |
+| Request body | Up to 20 MB |
+
+Errors follow each format's own shape. See [Errors](/gateway/api/errors).

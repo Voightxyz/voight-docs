@@ -1,0 +1,55 @@
+---
+title: "Messages and Responses"
+description: "POST /v1/messages (Anthropic) and POST /v1/responses (OpenAI Responses API), translated for every model."
+---
+
+Both routes take a request in their own format, translate it for the model, and translate the answer back, streaming and tool calls included. Billing and limits are the same as for [Chat completions](/gateway/api/chat-completions).
+
+## POST /v1/messages
+
+```http
+POST https://gateway.voight.xyz/v1/messages
+x-api-key: vk_...
+Content-Type: application/json
+```
+
+The Anthropic Messages format, used by Claude Code and the Anthropic SDKs. The key can also go in `Authorization: Bearer`.
+
+```json
+{
+  "model": "qwen/qwen3.8-27b",
+  "max_tokens": 1024,
+  "messages": [{ "role": "user", "content": "Summarize this diff." }]
+}
+```
+
+What does not carry over:
+
+- **Thinking.** The model's reasoning is counted in the usage but not returned.
+- **Server tools.** Tools Anthropic runs on its own servers, such as web search, are not available to the model.
+- **Prompt caching.** `cache_control` markers are not guaranteed to be honored: caching depends on the provider.
+- **PDFs and file documents.** Not supported yet.
+- **`/v1/messages/count_tokens`.** Not implemented.
+
+## POST /v1/responses
+
+```http
+POST https://gateway.voight.xyz/v1/responses
+Authorization: Bearer vk_...
+Content-Type: application/json
+```
+
+The OpenAI Responses API, used by Codex CLI and `responses.create` in the OpenAI SDKs.
+
+```json
+{
+  "model": "qwen/qwen3.8-27b",
+  "input": "Name three uses of a key-value store."
+}
+```
+
+What does not carry over:
+
+- **Stored responses.** Nothing is stored, so `previous_response_id` is refused: send the whole conversation each time, as Codex does.
+- **Reasoning items.** Encrypted reasoning items are dropped; the model's reasoning is counted in the usage.
+- **Hosted tools.** Web search and other tools OpenAI runs on its servers are dropped.
