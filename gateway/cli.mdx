@@ -1,0 +1,108 @@
+---
+title: "voight CLI"
+description: "Open the coding agent you already use, connected to Voight, with one command. macOS, Linux and Windows."
+---
+
+`voight` opens the coding agent you already use, connected to the Voight Gateway for that session only. You sign in through the browser once; you never see, copy or paste a key.
+
+## Install
+
+<CodeGroup>
+
+```bash macOS and Linux
+curl -fsSL https://voight.xyz/install | sh
+```
+
+```bash Homebrew
+brew install voightxyz/tap/voight
+```
+
+```powershell Windows
+irm https://voight.xyz/install.ps1 | iex
+```
+
+</CodeGroup>
+
+The installers need no sudo or administrator rights and check every download against the release's `SHA256SUMS`. Each archive also has build provenance, which you can check with `gh attestation verify <archive> --repo Voightxyz/cli`. Source and releases: [github.com/Voightxyz/cli](https://github.com/Voightxyz/cli).
+
+## Run
+
+```bash
+voight run
+```
+
+<Steps>
+  <Step title="Approve this computer, the first time">
+    Your browser opens and you approve this computer in your Voight account. Voight creates a key for this computer only. You can revoke it in [API keys](https://dashboard.voight.xyz/gateway/keys).
+  </Step>
+  <Step title="Pick your tool">
+    Installed ones are marked. For the others, voight shows the tool's own install command.
+  </Step>
+  <Step title="Pick a model">
+    With its price per million tokens and its context window.
+  </Step>
+  <Step title="The tool opens">
+    Connected to Voight for that session. Close it and the tool is exactly as before.
+  </Step>
+</Steps>
+
+<Note>
+Calls are paid from your Voight balance. Models open after your first top-up in [Billing](https://dashboard.voight.xyz/gateway/billing).
+</Note>
+
+## Tools
+
+Open one directly with `voight run <tool>`. Anything after the tool name goes to the tool:
+
+```bash
+voight run codex exec "fix the failing test"
+```
+
+| Tool | Command | How Voight is set for the session |
+|---|---|---|
+| Aider | `voight run aider` | Its own `AIDER_*` variables, with the chosen model in every slot, and a model file with the real context window and prices |
+| Claude Code | `voight run claude` | Environment variables (`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, the model variables) |
+| Codex | `voight run codex` | `-c` overrides for a `voight` provider, with the key in `VOIGHT_API_KEY` |
+| Crush | `voight run crush` | A session `crushrc` that runs your global one first, then adds Voight on both model slots |
+| Goose | `voight run goose` | Its own variables (`GOOSE_PROVIDER`, `GOOSE_MODEL`, `OPENAI_HOST`), which win over its config file and keyring |
+| Oh My Pi | `voight run omp` | A session extension (`-e`), with every role on the chosen model |
+| OpenCode | `voight run opencode` | Inline config in `OPENCODE_CONFIG_CONTENT`. OpenCode 2 also runs `--standalone` |
+| Pi | `voight run pi` | A session extension (`-e`) that registers a `voight` provider |
+
+Editor extensions (Cline, Roo Code, Kilo Code, Continue) live inside VS Code, so voight cannot open them: connect them with a key from the panel.
+
+## Commands
+
+```
+voight run              choose a tool and a model, then open it
+voight run <tool>       open a tool directly
+voight login            sign in with your Voight account
+voight logout           remove this computer's key
+voight update           install the latest version (Homebrew: brew upgrade voight)
+voight --version
+```
+
+Options for `run`: `--model <id>` skips the model menu, and `--url <gateway>` uses another Voight Gateway.
+
+## What it does not do
+
+- **It never edits a tool's own settings** (such as `~/.claude`, `~/.codex`, `opencode.json` or `~/.config/crush`). Files a tool needs for the session live in a private folder that is deleted when the session ends, and never hold the key.
+- **It never shows the key**, never puts it in a URL or your shell history, and passes it only to the tool it opens.
+- **It never sends a key you already have to Voight.** Claude Code gets an empty `ANTHROPIC_API_KEY` for the session, and the `OPENAI_API_KEY` that Aider and Goose see is the Voight key.
+- **No telemetry.** The only requests go to the Gateway (the models and your key's status) and, once a day, to GitHub to see if a newer voight exists.
+
+The key lives in `~/.config/voight/credentials.json` (`%APPDATA%\voight\credentials.json` on Windows), readable only by your user.
+
+## Servers and CI
+
+Without a browser, set `VOIGHT_API_KEY` to a key from [API keys](https://dashboard.voight.xyz/gateway/keys):
+
+```bash
+VOIGHT_API_KEY=vk_... voight run codex --model qwen/qwen3.8-27b exec "run the tests"
+```
+
+## Update and uninstall
+
+`voight update` installs the latest version, and voight mentions it once a day when a newer one exists. A copy installed with Homebrew updates with `brew upgrade voight`.
+
+To uninstall on macOS and Linux: `rm ~/.local/bin/voight` and `rm -r ~/.config/voight` (with Homebrew: `brew uninstall voight`). On Windows, delete `voight.exe` from `%USERPROFILE%\.local\bin`, remove that folder from your user PATH, and delete `%APPDATA%\voight`.

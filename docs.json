@@ -11,6 +11,21 @@
   "navigation": {
     "anchors": [
       {
+        "anchor": "Gateway",
+        "icon": "route",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "gateway/introduction",
+              "gateway/quickstart",
+              "gateway/cli",
+              "gateway/from-your-code"
+            ]
+          }
+        ]
+      },
+      {
         "anchor": "Observability",
         "icon": "book-open",
         "groups": [
@@ -87,35 +102,6 @@
         ]
       },
       {
-        "anchor": "Trust & Security",
-        "icon": "shield-check",
-        "groups": [
-          {
-            "group": "Overview",
-            "pages": [
-              "trust/overview"
-            ]
-          },
-          {
-            "group": "Compliance frameworks",
-            "pages": [
-              "trust/gdpr",
-              "trust/owasp-llm",
-              "trust/nist-ai-rmf",
-              "trust/soc2-readiness"
-            ]
-          },
-          {
-            "group": "Legal",
-            "pages": [
-              "legal/terms",
-              "legal/privacy",
-              "legal/copyright"
-            ]
-          }
-        ]
-      },
-      {
         "anchor": "Agents",
         "icon": "robot",
         "groups": [
@@ -159,6 +145,35 @@
             "pages": [
               "mcp/agents",
               "mcp/observability"
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": "Trust & Security",
+        "icon": "shield-check",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "trust/overview"
+            ]
+          },
+          {
+            "group": "Compliance frameworks",
+            "pages": [
+              "trust/gdpr",
+              "trust/owasp-llm",
+              "trust/nist-ai-rmf",
+              "trust/soc2-readiness"
+            ]
+          },
+          {
+            "group": "Legal",
+            "pages": [
+              "legal/terms",
+              "legal/privacy",
+              "legal/copyright"
             ]
           }
         ]
@@ -213,8 +228,8 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Get started",
-      "href": "https://voight.xyz/dashboard"
+      "label": "Get an API key",
+      "href": "https://dashboard.voight.xyz/gateway/keys?new=1"
     }
   },
   "search": {

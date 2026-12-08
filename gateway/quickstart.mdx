@@ -1,0 +1,82 @@
+---
+title: "Quickstart"
+description: "Sign in, add credits, create a key and make your first call through Voight."
+---
+
+<Tip>
+Using a coding agent such as Claude Code, Codex or OpenCode? The [voight CLI](/gateway/cli) does steps 1 and 3 for you: it signs you in through the browser and creates a key for that computer.
+</Tip>
+
+<Steps>
+  <Step title="Sign in">
+    Open the panel at [dashboard.voight.xyz/gateway](https://dashboard.voight.xyz/gateway) and sign in with your Voight account.
+  </Step>
+  <Step title="Add credits">
+    In **Billing**, top up any amount. Models open after your first top-up: granted credits alone do not open them.
+  </Step>
+  <Step title="Create an API key">
+    In **API keys**, choose **Create API key**. You can set a monthly limit in USD for the key, or leave it empty.
+
+    The key starts with `vk_` and this is the only time you will see it. Store it somewhere safe: if you lose it, revoke it and create a new one.
+
+    ```bash
+    export VOIGHT_API_KEY=vk_...
+    ```
+  </Step>
+  <Step title="Make your first call">
+    Use any model id from the [model list](https://gateway.voight.xyz/v1/models). This example uses `qwen/qwen3.8-27b`.
+
+    <CodeGroup>
+
+    ```bash curl
+    curl https://gateway.voight.xyz/v1/chat/completions \
+      -H "Authorization: Bearer $VOIGHT_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "model": "qwen/qwen3.8-27b",
+        "messages": [{ "role": "user", "content": "Say hello in one sentence." }]
+      }'
+    ```
+
+    ```python Python
+    import os
+    from openai import OpenAI
+
+    client = OpenAI(base_url="https://gateway.voight.xyz/v1", api_key=os.environ["VOIGHT_API_KEY"])
+
+    reply = client.chat.completions.create(
+        model="qwen/qwen3.8-27b",
+        messages=[{"role": "user", "content": "Say hello in one sentence."}],
+    )
+    print(reply.choices[0].message.content)
+    ```
+
+    ```ts TypeScript
+    import OpenAI from 'openai'
+
+    const client = new OpenAI({ baseURL: 'https://gateway.voight.xyz/v1', apiKey: process.env.VOIGHT_API_KEY })
+
+    const reply = await client.chat.completions.create({
+      model: 'qwen/qwen3.8-27b',
+      messages: [{ role: 'user', content: 'Say hello in one sentence.' }],
+    })
+    console.log(reply.choices[0].message.content)
+    ```
+
+    </CodeGroup>
+  </Step>
+  <Step title="See the call">
+    **Activity** and **Logs** in the panel show each call with its model, tokens, duration and exact cost.
+  </Step>
+</Steps>
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="voight CLI" icon="terminal" href="/gateway/cli">
+    Open your coding agent connected to Voight, with one command.
+  </Card>
+  <Card title="From your code" icon="code" href="/gateway/from-your-code">
+    The OpenAI SDK, the Anthropic SDK, the Responses API and the Vercel AI SDK.
+  </Card>
+</CardGroup>

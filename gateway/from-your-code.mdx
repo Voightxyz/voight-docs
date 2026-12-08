@@ -1,0 +1,136 @@
+---
+title: "From your code"
+description: "Call Voight models with the OpenAI SDK, the Anthropic SDK, the OpenAI Responses API or the Vercel AI SDK. Two lines change."
+---
+
+Any app that speaks the OpenAI or Anthropic API can use Voight models: change the base URL and the key. Everything else (streaming, tool calls, your prompts) stays as it is.
+
+<Note>
+This page is about calling Voight models. To trace and debug the calls your app makes to any provider, see Voight Observability: [AI apps](/ai-apps/overview).
+</Note>
+
+| | Base URL | Key |
+|---|---|---|
+| OpenAI SDKs | `https://gateway.voight.xyz/v1` | `apiKey` / `api_key` |
+| Anthropic SDKs | `https://gateway.voight.xyz` | `apiKey` / `api_key` (sent as `x-api-key`) |
+
+Model ids come from the public [model list](https://gateway.voight.xyz/v1/models), for example `qwen/qwen3.8-27b`.
+
+## OpenAI SDK
+
+<CodeGroup>
+
+```python Python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://gateway.voight.xyz/v1", api_key=os.environ["VOIGHT_API_KEY"])
+
+stream = client.chat.completions.create(
+    model="qwen/qwen3.8-27b",
+    messages=[{"role": "user", "content": "Write a haiku about open models."}],
+    stream=True,
+)
+for chunk in stream:
+    if chunk.choices and chunk.choices[0].delta.content:
+        print(chunk.choices[0].delta.content, end="")
+```
+
+```ts TypeScript
+import OpenAI from 'openai'
+
+const client = new OpenAI({ baseURL: 'https://gateway.voight.xyz/v1', apiKey: process.env.VOIGHT_API_KEY })
+
+const stream = await client.chat.completions.create({
+  model: 'qwen/qwen3.8-27b',
+  messages: [{ role: 'user', content: 'Write a haiku about open models.' }],
+  stream: true,
+})
+for await (const chunk of stream) process.stdout.write(chunk.choices[0]?.delta?.content ?? '')
+```
+
+</CodeGroup>
+
+## OpenAI Responses API
+
+`responses.create` works too. Voight stores nothing, so send the whole conversation in each call (`previous_response_id` is not kept).
+
+<CodeGroup>
+
+```python Python
+reply = client.responses.create(model="qwen/qwen3.8-27b", input="Name three uses of a key-value store.")
+print(reply.output_text)
+```
+
+```ts TypeScript
+const reply = await client.responses.create({ model: 'qwen/qwen3.8-27b', input: 'Name three uses of a key-value store.' })
+console.log(reply.output_text)
+```
+
+</CodeGroup>
+
+## Anthropic SDK
+
+The Anthropic SDKs add `/v1/messages` themselves, so the base URL has no `/v1`.
+
+<CodeGroup>
+
+```python Python
+import os
+from anthropic import Anthropic
+
+client = Anthropic(base_url="https://gateway.voight.xyz", api_key=os.environ["VOIGHT_API_KEY"])
+
+message = client.messages.create(
+    model="qwen/qwen3.8-27b",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Explain idempotency in two sentences."}],
+)
+print(message.content[0].text)
+```
+
+```ts TypeScript
+import Anthropic from '@anthropic-ai/sdk'
+
+const client = new Anthropic({ baseURL: 'https://gateway.voight.xyz', apiKey: process.env.VOIGHT_API_KEY })
+
+const message = await client.messages.create({
+  model: 'qwen/qwen3.8-27b',
+  max_tokens: 1024,
+  messages: [{ role: 'user', content: 'Explain idempotency in two sentences.' }],
+})
+console.log(message.content[0].type === 'text' ? message.content[0].text : '')
+```
+
+</CodeGroup>
+
+## Vercel AI SDK
+
+Use the OpenAI-compatible provider:
+
+```ts
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
+import { generateText } from 'ai'
+
+const voight = createOpenAICompatible({
+  name: 'voight',
+  baseURL: 'https://gateway.voight.xyz/v1',
+  apiKey: process.env.VOIGHT_API_KEY,
+})
+
+const { text } = await generateText({ model: voight('qwen/qwen3.8-27b'), prompt: 'Summarize the CAP theorem.' })
+console.log(text)
+```
+
+## Tool calls
+
+Tools are sent the usual way for each API (`tools` and `tool_choice` in OpenAI, `tools` in Anthropic). Broken tool-call arguments from open models are fixed before they reach your code.
+
+## curl
+
+```bash
+curl https://gateway.voight.xyz/v1/chat/completions \
+  -H "Authorization: Bearer $VOIGHT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "model": "qwen/qwen3.8-27b", "messages": [{ "role": "user", "content": "Hello" }] }'
+```
