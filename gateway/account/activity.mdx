@@ -1,0 +1,30 @@
+---
+title: "Activity and logs"
+description: "Every call with its model, tokens, timing and exact cost. Content is never stored."
+---
+
+Every call through the Gateway is recorded with its numbers: model, key, tokens, timing and exact cost. The content of prompts and answers is never stored.
+
+## Activity
+
+[Activity](https://dashboard.voight.xyz/gateway/activity) charts your usage per day over the last 7, 30 or 90 days: requests, tokens and spend, by model.
+
+## Logs
+
+[Logs](https://dashboard.voight.xyz/gateway/logs) lists each call over the last 24 hours, 7 days or 30 days, newest first. Filter by key or model to find one tool's calls.
+
+For each call: when it ran, the model, the key, input and output tokens, how long it took and what it cost.
+
+## One call from code
+
+Every answer carries an id that starts with `gen-` (the `id` field of the response). Look the call up with it:
+
+```bash
+curl "https://gateway.voight.xyz/v1/generation?id=gen-..." -H "Authorization: Bearer $VOIGHT_API_KEY"
+```
+
+It returns the model, tokens, timing and total cost of that call. The record is written right after the answer, so a lookup a moment too early may need a retry. See [Account endpoints](/gateway/api/account).
+
+## Your agents in Observability
+
+Calls through the Gateway also show up in Voight Observability, under a private agent per key named **Gateway · *key name***, so you can follow them next to the rest of your agents. It never counts against your Observability plan.

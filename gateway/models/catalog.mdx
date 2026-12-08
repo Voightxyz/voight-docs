@@ -1,0 +1,47 @@
+---
+title: "Models"
+description: "The live catalog: every model's id, context window, maximum output and price, and its public status."
+---
+
+The catalog is live: the panel and the API always show what you can call right now, with every price upfront.
+
+- **Browse it** in the panel: [Models](https://dashboard.voight.xyz/gateway/models), with each model's window, prices and status.
+- **Read it from code:** `GET https://gateway.voight.xyz/v1/models` is public, so tools can list models before they hold a key.
+
+## What each entry says
+
+The list follows the OpenAI shape, with OpenRouter-style pricing:
+
+```json
+{
+  "id": "qwen/qwen3.8-27b",
+  "name": "Qwen 3.8 27B",
+  "context_length": 131072,
+  "max_output_tokens": 16384,
+  "pricing": { "prompt": "0.0000002", "completion": "0.000002", "request": "0" },
+  "supported_parameters": ["max_tokens", "temperature", "top_p", "stop", "stream", "tools", "tool_choice"],
+  "trust": { "verified": true, "tee": "none" }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | What you send as `model` |
+| `context_length` | The model's context window, in tokens |
+| `max_output_tokens` | The most a single answer can generate |
+| `pricing.prompt`, `pricing.completion` | USD per token you pay for input and output. Multiply by 1,000,000 for the price per million |
+| `supported_parameters` | Request parameters the model accepts |
+| `trust` | The labels on the model card: verified by Voight, and its TEE level (`full`, `partial` or `none`). See [What verified means](/gateway/models/verified) |
+| `launch_offer` | Present while a model has a launch price: `regular_pricing` holds the price it returns to |
+
+Give your tool the model's real `context_length` and `max_output_tokens`, so it compacts the conversation in time. The [coding agent pages](/gateway/agents/overview) show where each tool takes them.
+
+## Status
+
+Every model is checked on a schedule, and its status is public:
+
+```bash
+curl https://gateway.voight.xyz/v1/status
+```
+
+For each model it returns the state right now, the uptime and one state per day for the last 90 days: `up`, `degraded`, `down` or `nodata`. Request counts are never published. The panel shows the same as a bar per day.

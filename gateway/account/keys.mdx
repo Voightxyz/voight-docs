@@ -1,0 +1,38 @@
+---
+title: "API keys"
+description: "Create, limit and revoke Voight keys, and the keys the voight CLI creates for each computer."
+---
+
+A Voight key (`vk_...`) authenticates every call to the Gateway. Manage keys in the panel: [API keys](https://dashboard.voight.xyz/gateway/keys).
+
+## Create a key
+
+Choose **Create API key**, give it a name and, if you want, a **monthly limit** in USD. The key is shown once: store it somewhere safe. If you lose it, revoke it and create a new one.
+
+Send it as `Authorization: Bearer vk_...`. The Anthropic Messages route also accepts it as `x-api-key`, which is how the Anthropic SDKs send it.
+
+<Note>
+Models open after your first top-up. A key works as soon as it is created, but calls need it. See [Balance and billing](/gateway/account/billing).
+</Note>
+
+## Monthly limit
+
+A key with a monthly limit cannot spend more than that in a calendar month. Before each call, Voight checks whether its worst case (the [hold](/gateway/models/pricing#the-hold)) could take the key over the limit; if so, the call is refused with `402 key_limit_reached` before it runs.
+
+Change or remove the limit at any time in API keys, which also shows what the key has used this month. The change applies to the next call.
+
+## Keys from the voight CLI
+
+`voight login` (or the first `voight run`) creates a key for that computer only, named **Voight CLI · *computer name***. You never see it: it is stored on that computer, readable only by your user. Revoke it in API keys like any other key; `voight logout` removes it from the computer.
+
+## Revoke a key
+
+Revoking is immediate: tools using the key stop working right away. It cannot be undone, but you can create a new key at any time.
+
+## Check a key from code
+
+```bash
+curl https://gateway.voight.xyz/v1/key -H "Authorization: Bearer $VOIGHT_API_KEY"
+```
+
+Returns the key's label, what it has used this month, its limit and what is left of it, in OpenRouter's format. See [Account endpoints](/gateway/api/account).

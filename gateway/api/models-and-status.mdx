@@ -1,0 +1,52 @@
+---
+title: "Models and status"
+description: "GET /v1/models and GET /v1/status: the public catalog and every model's status."
+---
+
+Both routes are public: no key needed, and readable from any web page.
+
+## GET /v1/models
+
+```bash
+curl https://gateway.voight.xyz/v1/models
+```
+
+```json
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "qwen/qwen3.8-27b",
+      "object": "model",
+      "owned_by": "voight",
+      "name": "Qwen 3.8 27B",
+      "context_length": 131072,
+      "max_output_tokens": 16384,
+      "architecture": { "modality": "text->text", "input_modalities": ["text"], "output_modalities": ["text"] },
+      "pricing": { "prompt": "0.0000002", "completion": "0.000002", "request": "0" },
+      "top_provider": { "context_length": 131072, "max_completion_tokens": 16384, "is_moderated": false },
+      "supported_parameters": ["max_tokens", "temperature", "top_p", "stop", "stream", "tools", "tool_choice"],
+      "trust": { "verified": true, "tee": "none" }
+    }
+  ]
+}
+```
+
+Prices are USD per token, what you pay. A model with a launch price also has `launch_offer.regular_pricing`. Field by field: [Models](/gateway/models/catalog#what-each-entry-says).
+
+## GET /v1/status
+
+```bash
+curl https://gateway.voight.xyz/v1/status
+```
+
+For each model: the state right now, the uptime over the period, and one state per UTC day for the last 90 days.
+
+| State | Meaning |
+|---|---|
+| `up` | Fewer than 1% of calls failed |
+| `degraded` | 1% or more of calls failed |
+| `down` | 20% or more of calls failed |
+| `nodata` | No calls that day |
+
+Request counts are never published, only states and uptime. The answer is cached for a minute.

@@ -50,6 +50,40 @@
                 ]
               }
             ]
+          },
+          {
+            "group": "Models",
+            "pages": [
+              "gateway/models/catalog",
+              "gateway/models/pricing",
+              "gateway/models/verified"
+            ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "gateway/account/keys",
+              "gateway/account/billing",
+              "gateway/account/activity"
+            ]
+          },
+          {
+            "group": "API reference",
+            "pages": [
+              "gateway/api/overview",
+              "gateway/api/chat-completions",
+              "gateway/api/messages-and-responses",
+              "gateway/api/models-and-status",
+              "gateway/api/account",
+              "gateway/api/errors"
+            ]
+          },
+          {
+            "group": "More",
+            "pages": [
+              "gateway/providers",
+              "gateway/self-hosting"
+            ]
           }
         ]
       },

@@ -1,0 +1,28 @@
+---
+title: "Providers"
+description: "Run models and want to sell them on Voight? Join the providers waitlist."
+---
+
+Voight is a marketplace: models come from verified providers, and Voight is the first of them. If you run models (a lab, a GPU cloud or an inference host) and want to serve Voight's users, join the waitlist.
+
+<Card title="Join the providers waitlist" icon="handshake" href="https://voight.xyz/providers">
+  voight.xyz/providers
+</Card>
+
+## What providers get
+
+- **Demand from agents.** Coding agents and apps that already call Voight's API, without a new integration on their side.
+- **One standard API.** You serve an OpenAI-compatible endpoint; Voight translates the Anthropic and Responses formats for you.
+- **A public record.** Your models' status and uptime are public, so reliability shows.
+
+## What Voight checks
+
+A provider goes live only after Voight checks who runs it, where its models come from and its right to serve them, and each model keeps being checked on a schedule. See [What verified means](/gateway/models/verified).
+
+## Test your model first
+
+[`voight-check`](https://github.com/Voightxyz/gateway/tree/main/python) tells you whether a model behind any OpenAI-compatible endpoint is ready for coding agents: valid tool calls, tool results, tool calls in streams, JSON and long context.
+
+```bash
+pip install voight-check
+```

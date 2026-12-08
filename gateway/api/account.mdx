@@ -1,0 +1,71 @@
+---
+title: "Account"
+description: "GET /v1/key, /v1/credits and /v1/generation: a key's usage, your balance and one call's cost, in OpenRouter's format."
+---
+
+Tools built for OpenRouter can show spend and balance from these routes as they are. All three need your key.
+
+## GET /v1/key
+
+The key you call with: its usage this month and its limit.
+
+```bash
+curl https://gateway.voight.xyz/v1/key -H "Authorization: Bearer $VOIGHT_API_KEY"
+```
+
+```json
+{
+  "data": {
+    "label": "Voight CLI · my-laptop",
+    "usage": 1.284,
+    "limit": 20,
+    "limit_remaining": 18.716,
+    "is_free_tier": false,
+    "rate_limit": { "requests": 60, "interval": "1m" }
+  }
+}
+```
+
+`usage`, `limit` and `limit_remaining` are in USD for the current month; `limit` is `null` when the key has none.
+
+## GET /v1/credits
+
+The Voight balance your calls draw from.
+
+```bash
+curl https://gateway.voight.xyz/v1/credits -H "Authorization: Bearer $VOIGHT_API_KEY"
+```
+
+```json
+{ "data": { "total_credits": 50, "total_usage": 12.4 } }
+```
+
+The balance is `total_credits - total_usage`, in USD.
+
+## GET /v1/generation
+
+One call, by the `gen-` id of its answer.
+
+```bash
+curl "https://gateway.voight.xyz/v1/generation?id=gen-6f1c..." -H "Authorization: Bearer $VOIGHT_API_KEY"
+```
+
+```json
+{
+  "data": {
+    "id": "gen-6f1c…",
+    "model": "qwen/qwen3.8-27b",
+    "created_at": "2026-12-08T10:15:02.000Z",
+    "streamed": true,
+    "latency": 310,
+    "generation_time": 2140,
+    "tokens_prompt": 412,
+    "tokens_completion": 128,
+    "native_tokens_reasoning": 0,
+    "total_cost": 0.0003384,
+    "provider_name": "Voight"
+  }
+}
+```
+
+`latency` is the time to the first token and `generation_time` the whole call, both in milliseconds; `total_cost` is in USD. The record is written right after the answer: a lookup a moment too early returns `404` and is worth one retry.
