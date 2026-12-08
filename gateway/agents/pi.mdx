@@ -1,0 +1,50 @@
+---
+title: "Pi"
+description: "Run Pi on open models through Voight: one command with the voight CLI, or a provider in models.json."
+---
+
+Pi adds OpenAI-compatible providers in `models.json`, or from an extension, so it works with Voight directly.
+
+**Tested:** Pi with Qwen 3.8 27B. Creating and running files, and fixing code until its tests passed, all worked.
+
+## The quick way
+
+```bash
+voight run pi
+```
+
+voight loads a small extension for that session (`-e`) that registers a `voight` provider. `~/.pi` (settings, sessions, `models.json`) is not touched, and the extension reads the key from the environment. See [voight CLI](/gateway/cli).
+
+## Manual setup
+
+In `~/.pi/agent/models.json`:
+
+```json
+{
+  "providers": {
+    "voight": {
+      "baseUrl": "https://gateway.voight.xyz/v1",
+      "api": "openai-completions",
+      "apiKey": "$VOIGHT_API_KEY",
+      "models": [
+        {
+          "id": "qwen/qwen3.8-27b",
+          "name": "Qwen 3.8 27B",
+          "reasoning": false,
+          "contextWindow": 131072,
+          "maxTokens": 16384
+        }
+      ]
+    }
+  }
+}
+```
+
+Then, with a key from [API keys](https://dashboard.voight.xyz/gateway/keys):
+
+```bash
+export VOIGHT_API_KEY=vk_...
+pi --provider voight --model qwen/qwen3.8-27b
+```
+
+`"$VOIGHT_API_KEY"` is read from the environment, so the key never lands in the file. For one task without the interface, add `-p "add a test for the parser"`. Inside a session, `/model` lists the provider's models and reloads the file.

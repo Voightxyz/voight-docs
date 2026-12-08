@@ -1,0 +1,46 @@
+---
+title: "Crush"
+description: "Run Crush on open models through Voight: one command with the voight CLI, or a provider in your crushrc."
+---
+
+Crush adds OpenAI-compatible providers in its `crushrc`, so it works with Voight directly.
+
+**Tested:** Crush with Qwen 3.8 27B, through the production Gateway: it created files with its file tools.
+
+## The quick way
+
+```bash
+voight run crush
+```
+
+For that session, voight gives Crush a `crushrc` that runs your global one first (from its own folder, so relative `source` lines still work), then adds a `voight` provider on both model slots. Crush keeps its state in the same private folder, so a model picked during the session never stays in your own, and it runs without a shared background server. See [voight CLI](/gateway/cli).
+
+## Manual setup
+
+In `~/.config/crush/crushrc` (every project) or `.crushrc` at the root of a project:
+
+```bash
+provider add voight --type completions --name Voight \
+  --base-url "https://gateway.voight.xyz/v1" \
+  --api-key "$VOIGHT_API_KEY"
+
+model add voight/qwen/qwen3.8-27b --name "Qwen 3.8 27B" \
+  --context-window 131072 \
+  --default-max-tokens 16384
+
+model large voight/qwen/qwen3.8-27b
+model small voight/qwen/qwen3.8-27b
+```
+
+Then, with a key from [API keys](https://dashboard.voight.xyz/gateway/keys):
+
+```bash
+export VOIGHT_API_KEY=vk_...
+crush
+```
+
+- `--type completions` is the OpenAI Chat Completions format. `"$VOIGHT_API_KEY"` is read from the environment, so the key never lands in the file.
+- Crush uses the small slot for short jobs such as session titles. Setting both slots sends those calls to Voight too.
+- A model you pick in Crush's interface is saved in its state and wins over `model large` on the next start.
+
+For one task without the interface: `crush run "add a test for the parser"`. In scripts, `-y` skips the permission prompts and still blocks dangerous commands.

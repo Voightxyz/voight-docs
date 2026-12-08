@@ -1,0 +1,53 @@
+---
+title: "Aider"
+description: "Run Aider on open models through Voight: one command with the voight CLI, or two environment variables."
+---
+
+Aider reaches OpenAI-compatible APIs through LiteLLM, so it works with Voight directly.
+
+**Tested:** Aider with Qwen 3.8 27B, through the production Gateway: it created files on request and showed each message's cost.
+
+## The quick way
+
+```bash
+voight run aider
+```
+
+voight sets Aider's own `AIDER_*` variables for that session, with the chosen model in every slot (main, weak and editor), and gives Aider a model file with the real context window and prices, so it shows what each message costs. Your `.aider.conf.yml` does not change. See [voight CLI](/gateway/cli).
+
+## Manual setup
+
+With a key from [API keys](https://dashboard.voight.xyz/gateway/keys):
+
+```bash
+export OPENAI_API_BASE=https://gateway.voight.xyz/v1
+export OPENAI_API_KEY=vk_...
+unset OPENAI_BASE_URL
+aider --model openai/qwen/qwen3.8-27b
+```
+
+- The `openai/` prefix tells Aider to use an OpenAI-compatible API; the model id follows it as is.
+- LiteLLM prefers `OPENAI_BASE_URL` over `OPENAI_API_BASE`. If you have it set for something else, unset it, or the Voight key goes to that address.
+
+## Context window and cost
+
+Aider does not know models outside its list, so it warns and cannot size the context. Describe the model in `.aider.model.metadata.json`, in your home folder or the root of the repo, with the values from the [model list](https://gateway.voight.xyz/v1/models):
+
+```json
+{
+  "openai/qwen/qwen3.8-27b": {
+    "max_input_tokens": 131072,
+    "max_output_tokens": 16384,
+    "input_cost_per_token": 0.0000002,
+    "output_cost_per_token": 0.000002,
+    "litellm_provider": "openai",
+    "mode": "chat"
+  }
+}
+```
+
+With the costs filled in, Aider shows what each message cost.
+
+## Edit format
+
+For a model it does not know, Aider uses the `whole` format: the model sends back every file it changes. That is reliable but slow on large files. Models that follow instructions well can use `--edit-format diff`, which sends only the changed blocks.

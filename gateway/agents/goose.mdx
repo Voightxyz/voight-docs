@@ -1,0 +1,58 @@
+---
+title: "Goose"
+description: "Run Goose on open models through Voight: one command with the voight CLI, environment variables, or a custom provider file."
+---
+
+Goose has an OpenAI provider that accepts a custom endpoint, so it works with Voight directly.
+
+**Tested:** Goose with Qwen 3.8 27B, through the production Gateway: it created a file and checked it with a shell command.
+
+## The quick way
+
+```bash
+voight run goose
+```
+
+voight sets Goose's own variables for that session. Goose reads them over its `config.yaml` and keyring, so nothing in `~/.config/goose` changes, and subagents use the same model. See [voight CLI](/gateway/cli).
+
+## Manual setup: environment variables
+
+With a key from [API keys](https://dashboard.voight.xyz/gateway/keys):
+
+```bash
+export GOOSE_PROVIDER=openai
+export GOOSE_MODEL=qwen/qwen3.8-27b
+export OPENAI_HOST=https://gateway.voight.xyz
+export OPENAI_BASE_PATH=v1/chat/completions
+export OPENAI_API_KEY=vk_...
+export GOOSE_CONTEXT_LIMIT=131072
+goose session
+```
+
+`OPENAI_HOST` is the origin and `OPENAI_BASE_PATH` the path it serves. Set `GOOSE_CONTEXT_LIMIT` to the model's window from the [model list](https://gateway.voight.xyz/v1/models).
+
+## Manual setup: a custom provider
+
+To keep Voight next to your other providers, create `~/.config/goose/custom_providers/voight.json`:
+
+```json
+{
+  "name": "voight",
+  "engine": "openai",
+  "display_name": "Voight",
+  "description": "Voight Gateway",
+  "base_url": "https://gateway.voight.xyz/v1/chat/completions",
+  "requires_auth": true,
+  "api_key_env": "VOIGHT_API_KEY",
+  "models": [{ "name": "qwen/qwen3.8-27b", "context_limit": 131072 }]
+}
+```
+
+Then:
+
+```bash
+export VOIGHT_API_KEY=vk_...
+goose session --provider voight --model qwen/qwen3.8-27b
+```
+
+For one task without the interface: `GOOSE_MODE=auto goose run --provider voight --model qwen/qwen3.8-27b --with-builtin developer -t "add a test for the parser"`. The `developer` extension gives Goose its file and shell tools; `GOOSE_MODE=auto` lets it use them without asking.

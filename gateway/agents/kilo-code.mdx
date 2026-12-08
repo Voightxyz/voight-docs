@@ -1,0 +1,52 @@
+---
+title: "Kilo Code"
+description: "Connect Kilo Code to open models through Voight with a custom provider, in VS Code or the Kilo CLI."
+---
+
+Kilo Code adds custom OpenAI-compatible providers, in VS Code and in the Kilo CLI. Kilo Code lives inside your editor, so the voight CLI cannot open it: connect it once in its settings.
+
+**Tested:** the Kilo CLI with Qwen 3.8 27B. Editing files, recovering from its own broken edit, running the tests until they passed, and creating and running a new file all worked.
+
+You need a key from [API keys](https://dashboard.voight.xyz/gateway/keys).
+
+## In VS Code
+
+Open **Settings**, go to **Providers**, click **Custom provider** and set:
+
+| Field | Value |
+|---|---|
+| Provider API | OpenAI Compatible |
+| Base URL | `https://gateway.voight.xyz/v1` |
+| API key | your Voight key (`vk_...`) |
+| Models | `qwen/qwen3.8-27b` (Kilo can read the list from the Gateway) |
+
+## In the Kilo CLI
+
+In `~/.config/kilo/kilo.json`:
+
+```json
+{
+  "provider": {
+    "voight": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Voight",
+      "options": { "baseURL": "https://gateway.voight.xyz/v1", "apiKey": "vk_..." },
+      "models": {
+        "qwen/qwen3.8-27b": {
+          "name": "Qwen 3.8 27B",
+          "limit": { "context": 131072, "output": 16384 }
+        }
+      }
+    }
+  },
+  "model": "voight/qwen/qwen3.8-27b"
+}
+```
+
+Keep this file in your home folder, not in a project, so the key never ends up in version control. Set `limit` to the model's real context window and output limit, from the [model list](https://gateway.voight.xyz/v1/models); without it, Kilo cannot manage the context. Then run `kilo`, or one task:
+
+```bash
+kilo run --auto "add a test for the parser"
+```
+
+Without `--auto`, a one-off run rejects any command that needs approval and stops.

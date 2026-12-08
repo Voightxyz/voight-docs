@@ -1,0 +1,48 @@
+---
+title: "Claude Code"
+description: "Run Claude Code on open models through Voight: one command with the voight CLI, or a few environment variables."
+---
+
+Claude Code speaks the Anthropic Messages API. Voight translates it for every model, so Claude Code runs on any model in the catalog.
+
+**Tested:** Claude Code with Qwen 3.8 27B. Writing, editing and reading files, running commands, parallel tool calls and failing tools all worked.
+
+## The quick way
+
+```bash
+voight run claude
+```
+
+voight signs you in, sets Claude Code up for that session and opens it. Nothing in `~/.claude` changes. See [voight CLI](/gateway/cli).
+
+## Manual setup
+
+With a key from [API keys](https://dashboard.voight.xyz/gateway/keys):
+
+```bash
+export ANTHROPIC_BASE_URL=https://gateway.voight.xyz
+export ANTHROPIC_AUTH_TOKEN=vk_...
+export ANTHROPIC_API_KEY=""
+export ANTHROPIC_MODEL=qwen/qwen3.8-27b
+export ANTHROPIC_DEFAULT_OPUS_MODEL=qwen/qwen3.8-27b
+export ANTHROPIC_DEFAULT_SONNET_MODEL=qwen/qwen3.8-27b
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen/qwen3.8-27b
+export CLAUDE_CODE_SUBAGENT_MODEL=qwen/qwen3.8-27b
+claude
+```
+
+- `ANTHROPIC_BASE_URL` is the origin, without `/v1`: Claude Code adds the path itself.
+- `ANTHROPIC_API_KEY=""` keeps an Anthropic key you already have from being sent to Voight.
+- Claude Code also makes background calls (titles, short summaries, subagents) under its own model names. Pointing every alias at your model sends those calls to it too, instead of failing.
+
+To keep the setting, put the same variables in the `env` block of `~/.claude/settings.json` (every project) or `.claude/settings.local.json` (one project).
+
+## Context window
+
+Claude Code assumes a Claude-sized context window and compacts only when it gets close to that size. On a model with a smaller window, set `CLAUDE_CODE_AUTO_COMPACT_WINDOW` to the model's window minus its maximum output (voight does this for you), or run `/compact` before you reach the limit.
+
+## What does not carry over
+
+- **Thinking.** The model's reasoning is counted in the usage but not shown.
+- **Web search.** It is a tool Anthropic runs on its servers, so the model does not get it. Web fetch works, because Claude Code runs it locally.
+- **PDFs and file documents.** Not supported yet.
