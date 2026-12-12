@@ -15,9 +15,9 @@ Verified against codex-cli 0.146.
 npx -y @voightxyz/sdk setup --target=codex
 ```
 
-The wizard asks for your privacy level and your Voight API key (`vk_...`, from [voight.xyz/dashboard](https://voight.xyz/dashboard) → Settings → Generate key), then writes the `[otel]` block into `~/.codex/config.toml`. A one-time backup of your previous config is kept at `config.toml.voight-backup`.
+The wizard asks for your privacy level and your Voight API key (`vk_...`, from [observability.voight.xyz](https://observability.voight.xyz) → Settings → Generate key), then writes the `[otel]` block into `~/.codex/config.toml`. A one-time backup of your previous config is kept at `config.toml.voight-backup`.
 
-Restart Codex (quit the Desktop app, or start a new CLI session) and run any task. The session appears in [your dashboard](https://voight.xyz/dashboard/traces) within seconds.
+Restart Codex (quit the Desktop app, or start a new CLI session) and run any task. The session appears in [your dashboard](https://observability.voight.xyz/traces) within seconds.
 
 Running inside a Codex terminal? Plain `npx -y @voightxyz/sdk setup` auto-detects the target.
 

@@ -281,7 +281,7 @@
       },
       {
         "label": "Dashboard",
-        "href": "https://voight.xyz/dashboard"
+        "href": "https://dashboard.voight.xyz"
       },
       {
         "label": "Voight Agents",
@@ -291,7 +291,7 @@
     "primary": {
       "type": "button",
       "label": "Get an API key",
-      "href": "https://dashboard.voight.xyz/gateway/keys?new=1"
+      "href": "https://dashboard.voight.xyz/keys?new=1"
     }
   },
   "search": {

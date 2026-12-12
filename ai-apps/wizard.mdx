@@ -66,7 +66,7 @@ $ npx -y @voightxyz/sdk init
   ✓ Privacy: standard
 
   Now we need your Voight API key:
-    1. Open  → https://voight.xyz/dashboard
+    1. Open  → https://observability.voight.xyz
     2. Sign in (Google / X / wallet)
     3. Settings → Generate key → copy the vk_… secret
 
@@ -103,7 +103,7 @@ $ npx -y @voightxyz/sdk init
   One more step — install the wrappers:
     pnpm add @voightxyz/openai @voightxyz/anthropic
 
-  Then open https://voight.xyz/dashboard/ai-apps
+  Then open https://observability.voight.xyz/ai-apps
 ```
 
 ## Example session — Vercel AI SDK path
@@ -152,7 +152,7 @@ $ npx -y @voightxyz/sdk init
   One more step — install the Voight exporter:
     pnpm add @voightxyz/vercel-ai @vercel/otel
 
-  Then open https://voight.xyz/dashboard/ai-apps
+  Then open https://observability.voight.xyz/ai-apps
 ```
 
 ## Generated file
@@ -279,7 +279,7 @@ The wizard is convenience, not requirement. If you'd rather wire things up by ha
     The key you pasted isn't recognised by `api.voight.xyz`. Common causes:
 
     - Typo in the paste — Voight keys start with `vk_` and are about 50 characters
-    - The key was revoked — check [dashboard/settings](https://voight.xyz/dashboard/settings) and generate a new one
+    - The key was revoked — check [dashboard/settings](https://observability.voight.xyz/settings) and generate a new one
     - Wrong key entirely (e.g. you pasted an OpenAI key by mistake)
 
     Fix and re-run — no files were written.

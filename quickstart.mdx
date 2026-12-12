@@ -119,20 +119,20 @@ The [privacy overview](/privacy/overview) breaks down what each level keeps, scr
 
 ## Step 3 — Generate your API key
 
-When the wizard asks for a key — or before you initialize the library / send your first request — open [voight.xyz/dashboard/settings](https://voight.xyz/dashboard/settings) and click **+ Generate key**. Copy the `vk_...` secret. **You'll only see it once**, so save it to a password manager.
+When the wizard asks for a key — or before you initialize the library / send your first request — open [observability.voight.xyz/settings](https://observability.voight.xyz/settings) and click **+ Generate key**. Copy the `vk_...` secret. **You'll only see it once**, so save it to a password manager.
 
 Paste it into the wizard, or set it as `VOIGHT_KEY` in your runtime environment.
 
 ## Step 4 — You're connected
 
-Open [voight.xyz/dashboard](https://voight.xyz/dashboard). Within seconds you should see:
+Open [observability.voight.xyz](https://observability.voight.xyz). Within seconds you should see:
 
 - A new agent in the **Agents** list (auto-named from your install path, renameable)
 - Events streaming in **Overview** and **Audit log**
 - Token counts, cost USD, and model tags on each event
 - A per-event privacy chip (`MIN` / `STD` / `FULL`) confirming which level captured it
 
-**For path C (App SDKs):** also open [voight.xyz/dashboard/ai-apps](https://voight.xyz/dashboard/ai-apps) for the dedicated production-app surface — Overview / Traces / Models / Tools / Users. The Users sub-tab populates as soon as you pass `tags.userId` inside `withTrace`. See [AI Apps overview](/ai-apps/overview) for the full surface.
+**For path C (App SDKs):** also open [observability.voight.xyz/ai-apps](https://observability.voight.xyz/ai-apps) for the dedicated production-app surface — Overview / Traces / Models / Tools / Users. The Users sub-tab populates as soon as you pass `tags.userId` inside `withTrace`. See [AI Apps overview](/ai-apps/overview) for the full surface.
 
 ## Non-TTY install for path A
 
@@ -183,7 +183,7 @@ Each step prints instructions and exits cleanly. The chain reads naturally for b
     Or for path B / C, pass the level on `voight.init({ privacy: 'standard' })`.
   </Accordion>
   <Accordion title="My IDE shows a warning about the package">
-    Some coding agents flag unfamiliar packages installed with `-y` for safety. The two-line copy block in your [dashboard onboarding](https://voight.xyz/dashboard/settings) includes a framing line ("Set up Voight observability here:") that gives the agent the intent it needs to skip the warning.
+    Some coding agents flag unfamiliar packages installed with `-y` for safety. The two-line copy block in your [dashboard onboarding](https://observability.voight.xyz/settings) includes a framing line ("Set up Voight observability here:") that gives the agent the intent it needs to skip the warning.
   </Accordion>
 </AccordionGroup>
 
