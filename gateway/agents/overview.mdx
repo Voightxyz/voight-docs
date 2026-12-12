@@ -24,7 +24,7 @@ Each page also shows the manual setup, for when you want the setting to stay or 
 
 ## In your editor
 
-These live inside VS Code (and some in JetBrains), so voight cannot open them. Connect them once in their settings, with a key from [API keys](https://dashboard.voight.xyz/gateway/keys):
+These live inside VS Code (and some in JetBrains), so voight cannot open them. Connect them once in their settings, with a key from [API keys](https://dashboard.voight.xyz/keys):
 
 <CardGroup cols={2}>
   <Card title="Cline" href="/gateway/agents/cline">OpenAI Compatible provider</Card>
@@ -41,8 +41,8 @@ Coding agents send long system prompts and many tools on every call. Pick a mode
 
 | What you see | Why |
 |---|---|
-| `401` invalid API key | The key is missing, wrong or revoked. Create one in [API keys](https://dashboard.voight.xyz/gateway/keys) |
-| `402` add credits | Models open after your first top-up in [Billing](https://dashboard.voight.xyz/gateway/billing) |
+| `401` invalid API key | The key is missing, wrong or revoked. Create one in [API keys](https://dashboard.voight.xyz/keys) |
+| `402` add credits | Models open after your first top-up in [Billing](https://dashboard.voight.xyz/billing) |
 | `402` monthly limit | The call could take the key over its monthly limit: raise it in API keys |
 | Model not found | The model id must match one in the model list exactly |
 | The model writes tool calls as text | That model does not handle tool calls well: try a larger one |

@@ -33,7 +33,7 @@ voight run
 
 <Steps>
   <Step title="Approve this computer, the first time">
-    Your browser opens and you approve this computer in your Voight account. Voight creates a key for this computer only. You can revoke it in [API keys](https://dashboard.voight.xyz/gateway/keys).
+    Your browser opens and you approve this computer in your Voight account. Voight creates a key for this computer only. You can revoke it in [API keys](https://dashboard.voight.xyz/keys).
   </Step>
   <Step title="Pick your tool">
     Installed ones are marked. For the others, voight shows the tool's own install command.
@@ -47,7 +47,7 @@ voight run
 </Steps>
 
 <Note>
-Calls are paid from your Voight balance. Models open after your first top-up in [Billing](https://dashboard.voight.xyz/gateway/billing).
+Calls are paid from your Voight balance. Models open after your first top-up in [Billing](https://dashboard.voight.xyz/billing).
 </Note>
 
 ## Tools
@@ -95,7 +95,7 @@ The key lives in `~/.config/voight/credentials.json` (`%APPDATA%\voight\credenti
 
 ## Servers and CI
 
-Without a browser, set `VOIGHT_API_KEY` to a key from [API keys](https://dashboard.voight.xyz/gateway/keys):
+Without a browser, set `VOIGHT_API_KEY` to a key from [API keys](https://dashboard.voight.xyz/keys):
 
 ```bash
 VOIGHT_API_KEY=vk_... voight run codex --model qwen/qwen3.8-27b exec "run the tests"
