@@ -31,7 +31,7 @@ The list follows the OpenAI shape, with OpenRouter-style pricing:
 | `max_output_tokens` | The most a single answer can generate |
 | `pricing.prompt`, `pricing.completion` | USD per token you pay for input and output. Multiply by 1,000,000 for the price per million |
 | `supported_parameters` | Request parameters the model accepts |
-| `trust` | The labels on the model card: verified by Voight, and its TEE level (`full`, `partial` or `none`). See [What verified means](/gateway/models/verified) |
+| `trust` | The labels on the model card: verified by Voight, and its TEE level (`full`, `partial` or `none`). See [Trust built into the market](/gateway/models/trust) |
 | `launch_offer` | Present while a model has a launch price: `regular_pricing` holds the price it returns to |
 
 Give your tool the model's real `context_length` and `max_output_tokens`, so it compacts the conversation in time. The [coding agent pages](/gateway/agents/overview) show where each tool takes them.
