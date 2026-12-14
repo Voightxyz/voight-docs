@@ -56,7 +56,7 @@
             "pages": [
               "gateway/models/catalog",
               "gateway/models/pricing",
-              "gateway/models/verified"
+              "gateway/models/trust"
             ]
           },
           {
@@ -313,6 +313,10 @@
     }
   },
   "redirects": [
+    {
+      "source": "/gateway/models/verified",
+      "destination": "/gateway/models/trust"
+    },
     {
       "source": "/agents/txline",
       "destination": "/agents/templates"

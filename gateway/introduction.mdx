@@ -1,9 +1,9 @@
 ---
 title: "Voight Gateway"
-description: "Open models from verified providers, through one API key and one balance. Works with the OpenAI and Anthropic APIs."
+description: "Access open models from independent providers through one API key and one balance, at the best available prices. Works with the OpenAI and Anthropic APIs."
 ---
 
-Voight is the verified marketplace for AI models. The Gateway is how you use it: one API key and one balance for every model in the catalog, served by verified providers, through the APIs your tools already speak.
+Voight is the open inference market. Independent providers serve AI models and set their prices, and the Gateway is how you use them: one API key and one balance for every model in the catalog, at the best available prices, through the APIs your tools already speak.
 
 <CardGroup cols={2}>
   <Card title="Quickstart" icon="bolt" href="/gateway/quickstart">
@@ -19,7 +19,7 @@ Voight is the verified marketplace for AI models. The Gateway is how you use it:
     Twelve agents, tested: eight in the terminal and four in your editor.
   </Card>
   <Card title="Models" icon="layer-group" href="/gateway/models/catalog">
-    The live catalog, prices and what verified means.
+    The live catalog, prices and the market's trust labels.
   </Card>
   <Card title="API reference" icon="book" href="/gateway/api/overview">
     Endpoints, limits and errors.
@@ -31,7 +31,7 @@ Voight is the verified marketplace for AI models. The Gateway is how you use it:
 - **One key, many models.** Every model in the catalog, with its price per million tokens and its context window shown upfront.
 - **The APIs your tools speak.** OpenAI Chat Completions, the OpenAI Responses API and Anthropic Messages, with streaming and tool calls. Each format is translated for every model.
 - **Tool calls that work.** Broken tool-call arguments from open models are fixed before they reach your agent.
-- **Verified providers only.** A provider goes live only after Voight checks who runs it, where its models come from and its right to serve them, and each model keeps being checked on a schedule.
+- **Independent providers.** Providers serve the models, set their prices and compete for every call. Each one is checked before its first call and carries trust labels: see [Trust built into the market](/gateway/models/trust).
 - **One balance, your limits.** A monthly limit per key, and every call in your activity and logs with its exact cost.
 - **No prompts stored.** Voight keeps the numbers of each call (model, tokens, cost, timing), never the content of prompts or answers.
 
@@ -44,8 +44,8 @@ Voight is the verified marketplace for AI models. The Gateway is how you use it:
   <Step title="Voight checks it">
     The key, its monthly limit and your balance. The most the call could cost is held from your balance before anything is sent.
   </Step>
-  <Step title="A verified provider answers">
-    The request goes to a provider of that model, translated if needed, and the answer streams back to your tool.
+  <Step title="A provider answers">
+    The request is routed to a provider of that model, translated if needed, and the answer streams back to your tool.
   </Step>
   <Step title="You pay for what was used">
     The hold is released, you pay for the tokens the call used, and the call appears in your activity and logs.

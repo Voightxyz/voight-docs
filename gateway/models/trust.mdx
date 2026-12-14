@@ -1,9 +1,9 @@
 ---
-title: "What verified means"
-description: "A provider goes live on Voight only after it is checked, and keeps being checked after."
+title: "Trust built into the market"
+description: "Any provider can join the market. Each one is checked before its first call, and keeps being checked after."
 ---
 
-Anyone can list a model. On Voight, a provider only goes live after these checks, and keeps being checked after:
+Any provider can join the market and serve models. Each one goes through these checks before its first call, and keeps being checked after:
 
 <CardGroup cols={2}>
   <Card title="Who runs it" icon="building">
@@ -13,12 +13,20 @@ Anyone can list a model. On Voight, a provider only goes live after these checks
     Each model is traced to its source: the lab's own API, a licensed host or open weights.
   </Card>
   <Card title="Its right to serve them" icon="scale-balanced">
-    Providers show they can serve what they list. No gray resale of closed models.
+    Providers show they can serve what they offer. No gray resale of closed models.
   </Card>
   <Card title="How it is running, every few minutes" icon="heart-pulse">
     Each model is checked on a schedule and its status is public, so a failing provider is visible.
   </Card>
 </CardGroup>
+
+## Transparent pricing
+
+Every provider sets its price per million tokens, and every price is public in the [catalog](/gateway/models/catalog) before you call.
+
+## Per-request tracking
+
+Every call appears in your activity and logs with its model, tokens and exact cost.
 
 ## The labels on a model
 
@@ -36,5 +44,5 @@ The state of every model is public: right now, its uptime, and one state per day
 Voight keeps the numbers of each call (model, tokens, cost, timing) for your activity and logs. It never stores the content of prompts or answers.
 
 <Note>
-Run models and want to sell them on Voight? See [Providers](/gateway/providers).
+Run models and want to sell inference on Voight? See [Providers](/gateway/providers).
 </Note>
