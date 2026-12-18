@@ -3,7 +3,7 @@ title: "Balance and billing"
 description: "Prepaid credits pay for every request, from one balance for all of Voight. Top-ups, the first top-up rule, and balance errors."
 ---
 
-Prepaid credits pay for every request. There is one balance for all of Voight: models, Voight Agents and Observability draw from it. See it and top it up in the panel: [Billing](https://dashboard.voight.xyz/billing).
+Prepaid credits pay for every request. There is one balance for all of Voight: models, Voight Agents and Observability draw from it. See it and top it up in the panel: [Credits](https://dashboard.voight.xyz/billing).
 
 ## Add credits
 
@@ -11,24 +11,27 @@ Choose an amount and a payment method:
 
 | Method | |
 |---|---|
-| Crypto | USDC, SOL or NOS on Solana. Credits are added when the payment confirms |
-| Card | Visa, Mastercard, Amex. Coming soon |
+| Card | Visa, Mastercard, Amex or Alipay, in a secure checkout. From $5 to $2,000 per top-up |
+| Crypto | USDC or SOL on Solana. Credits are added when the payment confirms |
 
 ## The first top-up
 
-Models open after your first top-up of any amount. Granted credits (welcome or promotional credits) count toward your balance, but alone they do not open the models.
+Paid models open after your first top-up of any amount. Granted credits (promotional or referral credits) count toward your balance, but alone they do not open paid models.
+
+Qwen 3.8 is free for verified accounts during the launch and needs no top-up: verify with GitHub on the [Models page](https://dashboard.voight.xyz/models).
 
 ## When a call is refused
 
 | Error | Why | What to do |
 |---|---|---|
-| `402 deposit_required` | No top-up yet | Add credits once, any amount |
+| `402 deposit_required` | A paid model, and no top-up yet | Add credits once, any amount |
+| `403 verification_required` | A free model, and the account is not verified yet | Verify with GitHub on the [Models page](https://dashboard.voight.xyz/models) |
 | `402 insufficient_balance` | The call's worst case is more than your free balance | Add credits, or lower `max_tokens` (see [the hold](/gateway/models/pricing#the-hold)) |
 | `402 key_limit_reached` | The call could take the key over its monthly limit | Raise the limit, lower `max_tokens` or use another key |
 
 ## History
 
-**History** in Billing lists your top-ups and other credits, with usage grouped by month.
+**History** in Credits lists your top-ups and other credits, with usage grouped by month.
 
 ## Check the balance from code
 
