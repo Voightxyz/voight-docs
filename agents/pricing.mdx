@@ -1,35 +1,42 @@
 ---
 title: Pricing
-description: "Simple per-agent pricing. The first 130 agents are free at launch; after that it's $15/mo per agent, paid in crypto."
+description: "$15 per agent for 30 days, plus the model usage and GPU hours it consumes, all from one prepaid balance."
 ---
 
-One price per agent. No seats, no per-message metering at launch — you pay to deploy an agent and to keep it running.
+You pay to deploy an agent and to keep it running, plus what it uses. No seats.
 
 <CardGroup cols={2}>
-  <Card title="First 130 free" icon="gift">
-    **$0** at launch
-
-    - One free agent per person
-    - Full framework + channels
-    - First in, first served
-  </Card>
   <Card title="Per agent" icon="robot">
-    **$15 / month**
+    **$15 for 30 days**
 
-    - Deploy + monthly renewal
+    - Deploy and each renewal
     - Runs 24/7 on private infra
-    - Paid in crypto (no card)
+    - Full framework and channels
     - Agent registry included
+  </Card>
+  <Card title="Usage" icon="gauge">
+    **Pay as you go**
+
+    - Model usage, by token
+    - GPU hours, only for agents on a GPU
+    - With your own provider key, Voight does not charge for model usage
   </Card>
 </CardGroup>
 
 ## How it works
 
-- **Deploy** an agent — the first 130 (one per person) are free during launch; after that a deploy costs **$15**.
-- **Renewal** — a running agent renews monthly at **$15** to stay live. Let it lapse and it's paused, not deleted.
-- **Pay in crypto** — top up in **USDC, SOL, or NOS** (Nosana's token) from your account. Email sign-ups get an embedded wallet, so there's no card and no external checkout.
-- **GPU hosting**: an agent on a [Nosana GPU](/agents/gpu-hosting) costs the same $15 per 30 days. GPU time is currently included; per-hour metering is planned and the rate will be announced before it turns on.
-- **One free grant per person** — a person can claim exactly one free agent, whether through the public pool or a community code. Everything after that is paid.
+- **Deploy**: **$15**, which covers the first 30 days.
+- **Renewal**: another **$15** keeps the agent running for 30 more days. Let it lapse and it's paused, not deleted.
+- **Balance**: everything is paid from one prepaid balance. Top up in **USDC, SOL or NOS** from the agents app, or by card from **Credits** in the [dashboard](https://dashboard.voight.xyz). It is the same balance.
+- **Model usage**: when the agent runs on a model we provide, each reply is charged by its tokens. On [your own key](/agents/models), you pay your provider directly.
+- **GPU hours**: an agent on a [Nosana GPU](/agents/gpu-hosting) also pays for each GPU hour, charged when the hour starts. The first hour after a deploy is included:
+
+| GPU | Per hour |
+| --- | --- |
+| NVIDIA RTX 3060 | $0.10 |
+| NVIDIA RTX 5070 | $0.14 |
+| NVIDIA RTX 3090 | $0.38 |
+| NVIDIA RTX 4090 | $0.37 to $0.48, depending on the market |
 
 ## Scaling (coming soon)
 
@@ -43,10 +50,6 @@ Multi-agent plans that drop the per-agent price as you add agents are on the roa
     **$65 / mo** · 5 agents — coming soon
   </Card>
 </CardGroup>
-
-## Community claims
-
-Partner communities receive a batch of reserved free agents. If you're part of one, you'll get a claim link from your community — redeem it and your first agent is free (subject to the one-free-per-person rule).
 
 ## Next
 
