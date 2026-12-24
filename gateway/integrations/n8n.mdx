@@ -1,0 +1,60 @@
+---
+title: "n8n"
+description: "Give n8n AI Agents a Voight model: one credential, one built-in node, and a ready-made workflow to import."
+---
+
+n8n has a built-in node for OpenAI-compatible gateways, **Custom Endpoint Chat Model**, so there is nothing to install. It is available from n8n 2.50.0 and 3.4.0, on n8n Cloud and self-hosted.
+
+## 1. Create the credential
+
+1. Create a key in [API keys](https://dashboard.voight.xyz/keys).
+2. In n8n, create a credential of type **Custom Model Endpoint** and name it `Voight`.
+3. Fill in these fields:
+
+| Field | Value |
+|---|---|
+| Base URL | `https://gateway.voight.xyz/v1` |
+| Authentication | Bearer Token |
+| API Key | your Voight key |
+
+## 2. Connect the model to an agent
+
+1. Add an **AI Agent** node to your workflow.
+2. In its **Chat Model** input, add **Custom Endpoint Chat Model** and pick the `Voight` credential.
+3. In **Model**, type a model id, for example `qwen/qwen4-35b-a3b`. You can also choose **From List**.
+4. Leave **API Format** on **Chat Completions**.
+
+Tools, memory and output parsers work as with any other chat model. To change models later, change the id. Current models and prices: [voight.xyz/models](https://voight.xyz/models).
+
+To send one prompt without an agent, use the **Custom Model Endpoint** node with the same credential.
+
+## Ready-made workflow: sort support messages
+
+This workflow takes a message from a form, gives it a category, marks it as urgent or not, and drafts a reply in the customer's language. A person reviews the draft: nothing is sent.
+
+1. Open [the workflow file](https://raw.githubusercontent.com/Voightxyz/voight-docs/main/workflows/n8n-support-triage.json) and copy all of its text.
+2. In n8n, create an empty workflow, click the canvas and paste. You can also save the file and use **Import JSON** in the workflow menu.
+3. Open the **Voight model** node and select your `Voight` credential.
+4. Click **Execute workflow**, fill in the form and open the **Ticket** node.
+
+A message like "The export button does nothing since this morning and our whole team is blocked" comes out like this:
+
+```json
+{
+  "email": "sam@example.com",
+  "category": "bug",
+  "urgent": true,
+  "reply": "Thank you for reporting this, and I'm sorry for the trouble with such a tight deadline. ..."
+}
+```
+
+Replace the **Ticket** node with your help desk, Slack or email node, and edit the categories in **Sort and draft**. The workflow was run on n8n 2.50.20 against the production Gateway.
+
+## Good to know
+
+- **Google models** answer with HTTP 400 if you set **Seed**, **Frequency Penalty** or **Presence Penalty** in the node. Leave those options out for them.
+- **402** is about credit: add a top-up or lower the maximum number of tokens. **429** means more than 8 calls at once on your account, or a busy model. The node retries 429 errors on its own.
+- **Many items at once:** the AI Agent node handles items one by one. If you raise the batch size in **Batch Processing**, keep it at 8 or less.
+- **Workflow names:** by default the node also sends the workflow id, the workflow name and the execution id as headers. Voight does not use them. To stop sending them, turn off **Send n8n Context Headers**.
+
+To find out why a workflow failed, see [Debug failed n8n workflows](https://voight.xyz/guides/debug-failed-n8n-workflows).

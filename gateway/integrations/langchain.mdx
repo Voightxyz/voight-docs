@@ -1,0 +1,170 @@
+---
+title: "LangChain"
+description: "Use Voight models in LangChain and LangGraph, in Python or JavaScript, with the standard ChatOpenAI class."
+---
+
+LangChain's `ChatOpenAI` class works with any OpenAI-compatible API, so there is no extra package to install for Voight. Set the base URL and the key, and the rest of your chain or agent stays as it is.
+
+<Note>
+The examples on this page were run against the production Gateway with `langchain` 1.7.1 and `langchain-openai` 1.8.11 (Python), and `langchain` 1.6.14 and `@langchain/openai` 1.9.1 (JavaScript).
+</Note>
+
+## Setup
+
+<CodeGroup>
+
+```bash Python
+pip install -U langchain langchain-openai
+```
+
+```bash JavaScript
+npm install langchain @langchain/openai @langchain/core zod
+```
+
+</CodeGroup>
+
+Create a key in [API keys](https://dashboard.voight.xyz/keys) and export it:
+
+```bash
+export VOIGHT_API_KEY=vk_...
+```
+
+## Chat
+
+<CodeGroup>
+
+```python Python
+import os
+from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(
+    model="z-ai/glm-5.3-flash",
+    base_url="https://gateway.voight.xyz/v1",
+    api_key=os.environ["VOIGHT_API_KEY"],
+    stream_usage=True,
+)
+
+print(llm.invoke("What does a vector database do? Two sentences.").text)
+```
+
+```js JavaScript
+import { ChatOpenAI } from '@langchain/openai'
+
+const llm = new ChatOpenAI({
+  model: 'z-ai/glm-5.3-flash',
+  apiKey: process.env.VOIGHT_API_KEY,
+  configuration: { baseURL: 'https://gateway.voight.xyz/v1' },
+})
+
+const reply = await llm.invoke('What does a vector database do? Two sentences.')
+console.log(reply.text)
+```
+
+</CodeGroup>
+
+Model ids come from the public [model list](https://gateway.voight.xyz/v1/models). To change models, change that one string. Current models and prices: [voight.xyz/models](https://voight.xyz/models).
+
+## Streaming
+
+<CodeGroup>
+
+```python Python
+for chunk in llm.stream("Write a haiku about open models."):
+    print(chunk.text, end="", flush=True)
+```
+
+```js JavaScript
+for await (const chunk of await llm.stream('Write a haiku about open models.')) {
+  process.stdout.write(chunk.text)
+}
+```
+
+</CodeGroup>
+
+In Python, keep `stream_usage=True`: with a custom base URL, `ChatOpenAI` leaves it off, and streamed replies then arrive without token counts.
+
+## Agents and tools
+
+`create_agent` runs on LangGraph. Pass it the same `llm`:
+
+<CodeGroup>
+
+```python Python
+from langchain.agents import create_agent
+from langchain.tools import tool
+
+
+@tool
+def order_status(order_id: str) -> str:
+    """Look up the status of an order."""
+    return f"Order {order_id} shipped yesterday."
+
+
+agent = create_agent(llm, tools=[order_status])
+
+result = agent.invoke({"messages": [{"role": "user", "content": "Where is order 1042?"}]})
+print(result["messages"][-1].text)
+```
+
+```js JavaScript
+import { createAgent, tool } from 'langchain'
+import { z } from 'zod'
+
+const orderStatus = tool(({ orderId }) => `Order ${orderId} shipped yesterday.`, {
+  name: 'order_status',
+  description: 'Look up the status of an order.',
+  schema: z.object({ orderId: z.string() }),
+})
+
+const agent = createAgent({ model: llm, tools: [orderStatus] })
+
+const result = await agent.invoke({ messages: [{ role: 'user', content: 'Where is order 1042?' }] })
+console.log(result.messages.at(-1).text)
+```
+
+</CodeGroup>
+
+## Structured output
+
+<CodeGroup>
+
+```python Python
+from pydantic import BaseModel
+
+
+class Ticket(BaseModel):
+    category: str
+    urgent: bool
+
+
+qwen = ChatOpenAI(
+    model="qwen/qwen4-35b-a3b",
+    base_url="https://gateway.voight.xyz/v1",
+    api_key=os.environ["VOIGHT_API_KEY"],
+)
+
+classifier = qwen.with_structured_output(Ticket, method="json_schema")
+print(classifier.invoke("Classify this support ticket: I was charged twice and I need my money back today."))
+```
+
+```js JavaScript
+const Ticket = z.object({ category: z.string(), urgent: z.boolean() })
+
+const qwen = new ChatOpenAI({
+  model: 'qwen/qwen4-35b-a3b',
+  apiKey: process.env.VOIGHT_API_KEY,
+  configuration: { baseURL: 'https://gateway.voight.xyz/v1' },
+})
+
+const classifier = qwen.withStructuredOutput(Ticket, { name: 'ticket', method: 'jsonSchema' })
+console.log(await classifier.invoke('Classify this support ticket: I was charged twice and I need my money back today.'))
+```
+
+</CodeGroup>
+
+## Good to know
+
+- **Google models** answer with HTTP 400 if you set `seed`, `frequency_penalty` or `presence_penalty`. Leave them out for those models.
+- **402** is about credit: add a top-up or lower `max_tokens`. **429** means more than 8 calls at once on your account, or a busy model. Every error is in the [API reference](/gateway/api/errors).
+- **Batches.** `llm.batch()` sends calls in parallel. Set `max_concurrency` to 8 or less (`maxConcurrency` in JavaScript).
+- **Embeddings** are not available on Voight yet. Keep your current embeddings provider for retrieval.

@@ -52,6 +52,13 @@
             ]
           },
           {
+            "group": "Integrations",
+            "pages": [
+              "gateway/integrations/langchain",
+              "gateway/integrations/n8n"
+            ]
+          },
+          {
             "group": "Models",
             "pages": [
               "gateway/models/catalog",

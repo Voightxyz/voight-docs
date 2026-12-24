@@ -1,0 +1,98 @@
+{
+  "name": "Sort support messages and draft a reply with Voight",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Set up\n1. Open **Voight model** and create a **Custom Model Endpoint** credential:\n   - Base URL: `https://gateway.voight.xyz/v1`\n   - Authentication: Bearer Token\n   - API Key: your key from dashboard.voight.xyz/keys\n2. Click **Execute workflow**, fill in the form and look at **Ticket**.\n3. Replace **Ticket** with your help desk, Slack or email node.\n\nGuide: docs.voight.xyz/gateway/integrations/n8n",
+        "height": 340,
+        "width": 420,
+        "color": 7
+      },
+      "id": "5b0f2a34-6f0e-4f43-9a70-0b5d1f3c7a01",
+      "name": "Set up",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-480, -80]
+    },
+    {
+      "parameters": {
+        "formTitle": "Contact support",
+        "formDescription": "Tell us what happened.",
+        "formFields": {
+          "values": [
+            { "fieldLabel": "Email", "fieldType": "email", "requiredField": true },
+            { "fieldLabel": "Message", "fieldType": "textarea", "requiredField": true }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5b0f2a34-6f0e-4f43-9a70-0b5d1f3c7a02",
+      "name": "Support form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [0, 0],
+      "webhookId": "5b0f2a34-6f0e-4f43-9a70-0b5d1f3c7a99"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Message }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You sort messages sent to a support team.\n\nPick one category: billing, bug, account or question.\nMark the message as urgent only if the customer is losing money or cannot use the product.\nWrite a short, polite draft reply in the customer's language. Do not promise refunds, dates or fixes: a person reviews the draft before it is sent."
+        }
+      },
+      "id": "5b0f2a34-6f0e-4f43-9a70-0b5d1f3c7a03",
+      "name": "Sort and draft",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "model": { "__rl": true, "mode": "id", "value": "qwen/qwen4-35b-a3b" },
+        "options": {}
+      },
+      "id": "5b0f2a34-6f0e-4f43-9a70-0b5d1f3c7a04",
+      "name": "Voight model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatCustomEndpoint",
+      "typeVersion": 1,
+      "position": [220, 220]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"category\": \"billing\",\n  \"urgent\": true,\n  \"reply\": \"Hi, thanks for writing. We are looking into it.\"\n}"
+      },
+      "id": "5b0f2a34-6f0e-4f43-9a70-0b5d1f3c7a05",
+      "name": "Ticket format",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [420, 220]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "email", "type": "string", "value": "={{ $('Support form').item.json.Email }}" },
+            { "id": "a2", "name": "category", "type": "string", "value": "={{ $json.output.category }}" },
+            { "id": "a3", "name": "urgent", "type": "boolean", "value": "={{ $json.output.urgent }}" },
+            { "id": "a4", "name": "reply", "type": "string", "value": "={{ $json.output.reply }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5b0f2a34-6f0e-4f43-9a70-0b5d1f3c7a06",
+      "name": "Ticket",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [620, 0]
+    }
+  ],
+  "connections": {
+    "Support form": { "main": [[{ "node": "Sort and draft", "type": "main", "index": 0 }]] },
+    "Sort and draft": { "main": [[{ "node": "Ticket", "type": "main", "index": 0 }]] },
+    "Voight model": { "ai_languageModel": [[{ "node": "Sort and draft", "type": "ai_languageModel", "index": 0 }]] },
+    "Ticket format": { "ai_outputParser": [[{ "node": "Sort and draft", "type": "ai_outputParser", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
