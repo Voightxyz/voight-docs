@@ -52,7 +52,7 @@ Replace the **Ticket** node with your help desk, Slack or email node, and edit t
 
 ## Good to know
 
-- **Google models** answer with HTTP 400 if you set **Seed**, **Frequency Penalty** or **Presence Penalty** in the node. Leave those options out for them.
+- **Google models** have no **Seed**, **Frequency Penalty** or **Presence Penalty**: those options of the node are ignored on them.
 - **402** is about credit: add a top-up or lower the maximum number of tokens. **429** means more than 8 calls at once on your account, or a busy model. The node retries 429 errors on its own.
 - **Many items at once:** the AI Agent node handles items one by one. If you raise the batch size in **Batch Processing**, keep it at 8 or less.
 - **Workflow names:** by default the node also sends the workflow id, the workflow name and the execution id as headers. Voight does not use them. To stop sending them, turn off **Send n8n Context Headers**.

@@ -164,7 +164,7 @@ console.log(await classifier.invoke('Classify this support ticket: I was charged
 
 ## Good to know
 
-- **Google models** answer with HTTP 400 if you set `seed`, `frequency_penalty` or `presence_penalty`. Leave them out for those models.
+- **Google models** have no `seed`, `frequency_penalty` or `presence_penalty`: those settings are ignored on them.
 - **402** is about credit: add a top-up or lower `max_tokens`. **429** means more than 8 calls at once on your account, or a busy model. Every error is in the [API reference](/gateway/api/errors).
 - **Batches.** `llm.batch()` sends calls in parallel. Set `max_concurrency` to 8 or less (`maxConcurrency` in JavaScript).
 - **Embeddings** are not available on Voight yet. Keep your current embeddings provider for retrieval.

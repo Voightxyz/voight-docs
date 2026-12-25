@@ -22,7 +22,7 @@ curl https://gateway.voight.xyz/v1/models
       "name": "Qwen 3.8 27B",
       "context_length": 131072,
       "max_output_tokens": 16384,
-      "architecture": { "modality": "text->text", "input_modalities": ["text"], "output_modalities": ["text"] },
+      "architecture": { "modality": "text+image->text", "input_modalities": ["text", "image"], "output_modalities": ["text"] },
       "pricing": { "prompt": "0.0000002", "completion": "0.000002", "request": "0" },
       "top_provider": { "context_length": 131072, "max_completion_tokens": 16384, "is_moderated": false },
       "supported_parameters": ["max_tokens", "temperature", "top_p", "stop", "stream", "tools", "tool_choice"],

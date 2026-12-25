@@ -38,7 +38,31 @@ The OpenAI Chat Completions format. Code written for OpenAI or OpenRouter works 
 | `temperature`, `top_p`, `stop` | Passed to the model |
 | `n` | Must be 1 |
 
-Each model lists the parameters it accepts in `supported_parameters`.
+Each model lists the parameters it accepts in `supported_parameters`. Google models ignore the ones they do not have, such as `seed` or `frequency_penalty`.
+
+## Images
+
+Models with `image` in `architecture.input_modalities` read pictures. Send each one as an `image_url` part next to your text:
+
+```json
+{
+  "model": "qwen/qwen3.8-27b",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        { "type": "text", "text": "What does this screenshot show?" },
+        { "type": "image_url", "image_url": { "url": "data:image/png;base64,iVBORw0..." } }
+      ]
+    }
+  ]
+}
+```
+
+- **Base64 data** works on every model that reads images. Google and Z.ai models also take an `https` address.
+- **Tokens:** an image is billed as input tokens, and the count depends on the model and the image's size. It comes in `usage.prompt_tokens`.
+- **The hold** reserves up to 16,640 input tokens per image, and returns what the call did not use.
+- With the Anthropic format, send `image` blocks on [`/v1/messages`](/gateway/api/messages-and-responses).
 
 ## Provider preferences
 

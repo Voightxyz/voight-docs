@@ -18,6 +18,7 @@ The list follows the OpenAI shape, with OpenRouter-style pricing:
   "name": "Qwen 3.8 27B",
   "context_length": 131072,
   "max_output_tokens": 16384,
+  "architecture": { "input_modalities": ["text", "image"], "output_modalities": ["text"] },
   "pricing": { "prompt": "0.0000002", "completion": "0.000002", "request": "0" },
   "supported_parameters": ["max_tokens", "temperature", "top_p", "stop", "stream", "tools", "tool_choice"],
   "trust": { "verified": true, "tee": "none" }
@@ -30,6 +31,7 @@ The list follows the OpenAI shape, with OpenRouter-style pricing:
 | `context_length` | The model's context window, in tokens |
 | `max_output_tokens` | The most a single answer can generate |
 | `pricing.prompt`, `pricing.completion` | USD per token you pay for input and output. Multiply by 1,000,000 for the price per million |
+| `architecture.input_modalities` | What the model reads: `text`, and `image` on the models that take pictures. See [Images](/gateway/api/chat-completions#images) |
 | `supported_parameters` | Request parameters the model accepts |
 | `trust` | The labels on the model card: verified by Voight, and its TEE level (`full`, `partial` or `none`). See [Trust built into the market](/gateway/models/trust) |
 | `launch_offer` | Present while a model has a launch price: `regular_pricing` holds the price it returns to |
