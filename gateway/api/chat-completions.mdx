@@ -36,6 +36,7 @@ The OpenAI Chat Completions format. Code written for OpenAI or OpenRouter works 
 | `stream_options.include_usage` | Token usage in the last chunk of a stream |
 | `tools`, `tool_choice` | Tool calling, as in OpenAI. Broken tool-call arguments from open models are repaired against your tool schemas before they reach you |
 | `temperature`, `top_p`, `stop` | Passed to the model |
+| `enable_thinking`, `reasoning_effort` | [Turn thinking off](#turn-thinking-off) on the Qwen models |
 | `n` | Must be 1 |
 
 Each model lists the parameters it accepts in `supported_parameters`. Google models ignore the ones they do not have, such as `seed` or `frequency_penalty`.
@@ -63,6 +64,23 @@ Models with `image` in `architecture.input_modalities` read pictures. Send each 
 - **Tokens:** an image is billed as input tokens, and the count depends on the model and the image's size. It comes in `usage.prompt_tokens`.
 - **The hold** reserves up to 16,640 input tokens per image, and returns what the call did not use.
 - With the Anthropic format, send `image` blocks on [`/v1/messages`](/gateway/api/messages-and-responses).
+
+## Turn thinking off
+
+Qwen 3.8 and Qwen4 think before they answer, and that thinking is billed as output tokens. For short or simple calls, turn it off:
+
+```json
+{
+  "model": "qwen/qwen3.8-27b",
+  "messages": [{ "role": "user", "content": "Translate to French: good morning" }],
+  "enable_thinking": false
+}
+```
+
+- `"reasoning_effort": "none"` does the same.
+- With the OpenAI SDK for Python, send `enable_thinking` inside `extra_body`.
+- Answers come faster and use fewer tokens. Keep thinking on for math, logic and long tasks: without it the model makes more mistakes there.
+- When neither field is sent, the model thinks.
 
 ## Provider preferences
 

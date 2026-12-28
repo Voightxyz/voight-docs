@@ -16,8 +16,11 @@ In Anthropic Messages, the same information in Anthropic's error shape.
 | `400` | `invalid_request` | The body is not valid: not JSON, no `messages`, `n` above 1, a bad `max_tokens`, or a `provider` preference that cannot be met | Fix the field named in `param` |
 | `401` | `invalid_api_key` | The key is missing, wrong, revoked or expired | Send `Authorization: Bearer vk_...` with a live key |
 | `403` | `missing_scope` | The key is not a Gateway key | Create a key in [API keys](/gateway/account/keys) |
+| `403` | `model_not_allowed` | The key's owner chose which models it may call, and this is not one of them | Use another model or key, or change the key's rules |
+| `403` | `verification_required` | A free model, and the account is not verified yet | Verify with GitHub on the [Models page](https://dashboard.voight.xyz/models) |
+| `402` | `free_allowance_used` | Today's free allowance is used and there is no balance to go on | Wait for the reset at 00:00 UTC, or add credits. The message says how long is left |
 | `402` | `deposit_required` | No top-up yet: models open after the first one | [Add credits](/gateway/account/billing) once, any amount |
-| `402` | `insufficient_balance` | The call's worst case is more than your free balance | Add credits, or lower `max_tokens` |
+| `402` | `insufficient_balance` | The call's worst case is more than the balance available for this model. [Bonus credit](/gateway/account/billing#bonus-credit) pays for some models only, and the message says so | Add credits, or lower `max_tokens` |
 | `402` | `key_limit_reached` | The call could take the key over its monthly limit | Raise the limit, lower `max_tokens` or use another key |
 | `404` | `model_not_found` | No model with that id | Use an id from [`GET /v1/models`](/gateway/api/models-and-status) |
 | `413` | `invalid_request` | The request is too large for the model | Send less context |
@@ -25,5 +28,7 @@ In Anthropic Messages, the same information in Anthropic's error shape.
 | `429` | `upstream_unavailable` | The model is busy right now | Retry in a few seconds |
 | `502` | `upstream_error` | The model could not answer this request | Retry |
 | `503` | `upstream_unavailable` | The model is not being served right now | Retry shortly, or check [its status](/gateway/models/catalog#status) |
+
+A `402` does not clear by retrying: stop, and call again after adding credits or after the reset.
 
 A call refused by the checks that run before it is sent (the key, your balance and limits, the model id, calls at once) costs nothing.

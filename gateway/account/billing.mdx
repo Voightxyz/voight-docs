@@ -20,13 +20,20 @@ Paid models open after your first top-up of any amount. Granted credits (promoti
 
 Qwen 3.8 is free for verified accounts during the launch and needs no top-up: verify with GitHub on the [Models page](https://dashboard.voight.xyz/models).
 
+## Bonus credit
+
+Bonus credit comes from the launch top-up bonus and from referrals. It is spent before your main balance, and only on Voight's own models: the open models Voight serves, such as Qwen 3.8, Qwen4 and gpt-oss 20B. Google and Z.ai models are paid from your main balance.
+
+[`GET /v1/models`](/gateway/api/models-and-status) marks each model with `bonus_credit`: `true` when bonus credit pays for it.
+
 ## When a call is refused
 
 | Error | Why | What to do |
 |---|---|---|
 | `402 deposit_required` | A paid model, and no top-up yet | Add credits once, any amount |
 | `403 verification_required` | A free model, and the account is not verified yet | Verify with GitHub on the [Models page](https://dashboard.voight.xyz/models) |
-| `402 insufficient_balance` | The call's worst case is more than your free balance | Add credits, or lower `max_tokens` (see [the hold](/gateway/models/pricing#the-hold)) |
+| `402 free_allowance_used` | Today's free allowance is used and there is no balance to go on | Wait for the reset at 00:00 UTC, or add credits |
+| `402 insufficient_balance` | The call's worst case is more than the balance available for this model | Add credits, or lower `max_tokens` (see [the hold](/gateway/models/pricing#the-hold)) |
 | `402 key_limit_reached` | The call could take the key over its monthly limit | Raise the limit, lower `max_tokens` or use another key |
 
 ## History
