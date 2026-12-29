@@ -241,6 +241,7 @@
             "group": "Legal",
             "pages": [
               "legal/terms",
+              "legal/provider-terms",
               "legal/privacy",
               "legal/copyright"
             ]
