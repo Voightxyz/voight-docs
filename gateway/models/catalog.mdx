@@ -31,6 +31,7 @@ The list follows the OpenAI shape, with OpenRouter-style pricing:
 | `context_length` | The model's context window, in tokens |
 | `max_output_tokens` | The most a single answer can generate |
 | `pricing.prompt`, `pricing.completion` | USD per token you pay for input and output. Multiply by 1,000,000 for the price per million |
+| `pricing.input_cache_read` | USD per token for [cached input](/gateway/models/pricing#cached-input). Present only when it costs less than the rest of the input |
 | `architecture.input_modalities` | What the model reads: `text`, and `image` on the models that take pictures. See [Images](/gateway/api/chat-completions#images) |
 | `supported_parameters` | Request parameters the model accepts |
 | `trust` | The labels on the model card: verified by Voight, and its TEE level (`full`, `partial` or `none`). See [Trust built into the market](/gateway/models/trust) |

@@ -33,7 +33,7 @@ curl https://gateway.voight.xyz/v1/models
 }
 ```
 
-Prices are USD per token, what you pay. A model with a launch price also has `launch_offer.regular_pricing`. `bonus_credit` says whether [bonus credit](/gateway/account/billing#bonus-credit) pays for the model. Field by field: [Models](/gateway/models/catalog#what-each-entry-says).
+Prices are USD per token, what you pay. A model with a lower price for [cached input](/gateway/models/pricing#cached-input) also has `pricing.input_cache_read`. A model with a launch price also has `launch_offer.regular_pricing`. `bonus_credit` says whether [bonus credit](/gateway/account/billing#bonus-credit) pays for the model. Field by field: [Models](/gateway/models/catalog#what-each-entry-says).
 
 ## GET /v1/status
 
