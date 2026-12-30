@@ -13,11 +13,26 @@ cost = input tokens × input price + output tokens × output price
 
 The token counts are the ones the provider reports for that call. If a provider sends no count, Voight bills an upper bound that can only overcharge, never undercharge, and records the call as estimated.
 
+## Cached input
+
+A coding agent sends the whole conversation again on every turn. When the model has read that same beginning before, some providers keep it in a cache and charge less for it. On the models that have a cached price, Voight charges you that lower price:
+
+```text
+cost = new input × input price + cached input × cached price + output × output price
+```
+
+- **It is automatic.** There is nothing to turn on.
+- **It is not guaranteed.** The provider decides what stays in the cache and for how long. What is not read from the cache is billed as normal input.
+- **It works from the start of the request.** Keep the beginning of the conversation the same between calls (system prompt, tools, files) and add new content at the end.
+- **You can check it.** The tokens read from the cache come in `usage.prompt_tokens_details.cached_tokens` of each answer.
+
+The model's page shows the cached price under the input price, and the API lists it as `pricing.input_cache_read`. A model without it charges the same for all its input.
+
 ## The hold
 
 Before a call is sent, Voight holds the most it could cost from your balance: the request's input (bounded by its size, up to the model's window) plus `max_tokens` of output. When the answer ends, the hold is released and you pay for what was used.
 
-So a call needs enough free balance for its worst case, not just its real cost. To keep holds small:
+The hold never counts on the cache. So a call needs enough free balance for its worst case, not just its real cost. To keep holds small:
 
 - **Set `max_tokens`** to what you need. Without it, Voight uses the model's maximum output, and the hold is as large as it can be.
 - **Trim the context** you send. Coding agents send the whole conversation every time.

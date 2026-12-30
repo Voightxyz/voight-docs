@@ -62,10 +62,11 @@ curl "https://gateway.voight.xyz/v1/generation?id=gen-6f1c..." -H "Authorization
     "tokens_prompt": 412,
     "tokens_completion": 128,
     "native_tokens_reasoning": 0,
+    "native_tokens_cached": 0,
     "total_cost": 0.0003384,
     "provider_name": "Voight"
   }
 }
 ```
 
-`latency` is the time to the first token and `generation_time` the whole call, both in milliseconds; `total_cost` is in USD. The record is written right after the answer: a lookup a moment too early returns `404` and is worth one retry.
+`latency` is the time to the first token and `generation_time` the whole call, both in milliseconds; `native_tokens_cached` is the part of the input read from the [cache](/gateway/models/pricing#cached-input), and `total_cost` is in USD. The record is written right after the answer: a lookup a moment too early returns `404` and is worth one retry.

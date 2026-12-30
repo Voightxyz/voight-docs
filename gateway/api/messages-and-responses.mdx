@@ -27,7 +27,7 @@ What does not carry over:
 
 - **Thinking.** The model's reasoning is counted in the usage but not returned.
 - **Server tools.** Tools Anthropic runs on its own servers, such as web search, are not available to the model.
-- **Prompt caching.** `cache_control` markers are not guaranteed to be honored: caching depends on the provider.
+- **`cache_control` markers.** They are not needed: caching is automatic on the models that have a [cached price](/gateway/models/pricing#cached-input). The tokens read from the cache come in `usage.cache_read_input_tokens`, apart from `input_tokens`.
 - **PDFs and file documents.** Not supported yet.
 - **`/v1/messages/count_tokens`.** Not implemented.
 
