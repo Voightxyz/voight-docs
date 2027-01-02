@@ -1,22 +1,26 @@
 ---
 title: "Trust built into the market"
-description: "Any provider can join the market. Each one is checked before its first call, and keeps being checked after."
+description: "Any provider can join the market. Every model is checked before its first call, and labels show what Voight has reviewed."
 ---
 
-Any provider can join the market and serve models. Each one goes through these checks before its first call, and keeps being checked after:
+Any provider can join the market and serve models. Every model passes an automatic check before its first call, and keeps being checked every few minutes. Its status is public, so a failing provider is visible.
+
+## What Verified means
+
+New providers appear as **New**. **Verified** means that Voight has also reviewed:
 
 <CardGroup cols={2}>
   <Card title="Who runs it" icon="building">
-    Every provider is a known company or operator, not an anonymous node.
+    The company or operator behind the provider.
   </Card>
   <Card title="Where its models come from" icon="code-branch">
-    Each model is traced to its source: the lab's own API, a licensed host or open weights.
+    The lab's own API, a licensed host or open weights.
   </Card>
   <Card title="Its right to serve them" icon="scale-balanced">
-    Providers show they can serve what they offer. No gray resale of closed models.
+    The provider has shown that it can sell what it offers.
   </Card>
-  <Card title="How it is running, every few minutes" icon="heart-pulse">
-    Each model is checked on a schedule and its status is public, so a failing provider is visible.
+  <Card title="Who can ask for it" icon="circle-check">
+    Any provider. It is optional and not needed to sell.
   </Card>
 </CardGroup>
 
@@ -32,7 +36,7 @@ Every call appears in your activity and logs with its model, tokens and exact co
 
 Every model card in the panel, and every entry in `GET /v1/models` (`trust`), carries two labels:
 
-- **Verified:** the model's provider passed the checks above.
+- **Verified:** Voight has reviewed the model's provider, as described above.
 - **TEE level:** whether the model runs inside a trusted execution environment (TEE): `full`, `partial` or `none`.
 
 ## Public status
